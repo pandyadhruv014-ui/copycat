@@ -1,0 +1,4063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCA Sem 7 — Gen AI &amp; PHP-II Programs</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --ai-bg: #eff6ff;
+            --ai-text: #1d4ed8;
+            --php-bg: #f3e8ff;
+            --php-text: #7e22ce;
+            --code-bg: #0f172a;
+            --code-header: #1e293b;
+            --code-text: #e2e8f0;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            padding: 16px 20px;
+        }
+        .header-inner {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+        h1 {
+            margin: 0 0 4px;
+            font-size: 1.35rem;
+        }
+        .subtitle {
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .search-box {
+            flex: 1;
+            min-width: 220px;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.92rem;
+        }
+        main {
+            max-width: 980px;
+            margin: 24px auto 60px;
+            padding: 0 20px;
+        }
+        .section-title {
+            font-size: 1.25rem;
+            margin: 28px 0 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        }
+        .card h3 {
+            margin: 6px 0 4px;
+            font-size: 1.08rem;
+        }
+        .desc {
+            margin: 0 0 12px;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .badge-ai {
+            background: var(--ai-bg);
+            color: var(--ai-text);
+        }
+        .badge-php {
+            background: var(--php-bg);
+            color: var(--php-text);
+        }
+        .code-block {
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--code-bg);
+            margin-top: 10px;
+        }
+        .code-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--code-header);
+            padding: 8px 12px;
+            color: #cbd5e1;
+            font-size: 0.82rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        .copy-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .copy-btn:hover {
+            background: var(--accent-hover);
+        }
+        .copy-btn.copied {
+            background: #16a34a;
+        }
+        pre {
+            margin: 0;
+            padding: 14px;
+            overflow-x: auto;
+            color: var(--code-text);
+            font-size: 0.86rem;
+            line-height: 1.45;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        .hidden {
+            display: none;
+        }
+        .empty-state {
+            text-align: center;
+            color: var(--muted);
+            padding: 40px 16px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <h1>Gen AI &amp; PHP-II Practical Programs</h1>
+        <p class="subtitle">All 27 Generative AI (Python) programs and 19 PHP-II programs/sub-programs ready to copy and paste.</p>
+        <div class="controls">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="filterCategory('all', this)">All (46)</button>
+                <button class="tab-btn" onclick="filterCategory('genai', this)">Gen AI (27)</button>
+                <button class="tab-btn" onclick="filterCategory('php', this)">PHP-II (19)</button>
+            </div>
+            <input type="search" id="searchInput" class="search-box" placeholder="Search programs, filenames, or keywords..." oninput="applyFilters()">
+        </div>
+    </div>
+</header>
+
+<main>
+    <section id="genai-section">
+        <h2 class="section-title">Generative AI (US07MABCA01) — Python Programs</h2>
+        
+        <article class="card" data-category="genai" data-search="program 1: alphabetical word sorting write a python program to sort the words of a given string in alphabetical order. program1.py text = &quot;banana apple mango orange&quot;
+words = text.split()
+words.sort()
+print(words)
+print(&quot; &quot;.join(words))">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 1: Alphabetical Word Sorting</h3>
+                    <p class="desc">Write a Python program to sort the words of a given string in alphabetical order.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program1.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>text = &quot;banana apple mango orange&quot;
+words = text.split()
+words.sort()
+print(words)
+print(&quot; &quot;.join(words))</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 2: string word search write a python program to search for a specified word in a given string. program2.py text = &quot;python is easy to learn&quot;
+word = &quot;easy&quot;
+if word in text:
+    print(&quot;found&quot;)
+else:
+    print(&quot;not found&quot;)">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 2: String Word Search</h3>
+                    <p class="desc">Write a Python program to search for a specified word in a given string.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program2.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>text = &quot;Python is easy to learn&quot;
+word = &quot;easy&quot;
+if word in text:
+    print(&quot;Found&quot;)
+else:
+    print(&quot;Not Found&quot;)</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 3: variable string formatting write a python program to format and display variables within a string using string formatting techniques. program3.py name = &quot;nehal&quot;
+age = 51
+print(f&quot;my name is {name} and i am {age} years old.&quot;)
+print(&quot;my name is {} and i am {} years old.&quot;.format(name, age))">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 3: Variable String Formatting</h3>
+                    <p class="desc">Write a Python program to format and display variables within a string using string formatting techniques.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program3.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>name = &quot;Nehal&quot;
+age = 51
+print(f&quot;My name is {name} and I am {age} years old.&quot;)
+print(&quot;My name is {} and I am {} years old.&quot;.format(name, age))</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 4: substring search and replacement write a python program to find a specified word in a string and replace it with another word. program4.py text = &quot;i like java.&quot;
+new_text = text.replace(&quot;java&quot;, &quot;python&quot;)
+print(new_text)">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 4: Substring Search and Replacement</h3>
+                    <p class="desc">Write a Python program to find a specified word in a string and replace it with another word.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program4.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>text = &quot;I like Java.&quot;
+new_text = text.replace(&quot;Java&quot;, &quot;Python&quot;)
+print(new_text)</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 5: string content filtering (removing occurrences) write a python program to remove all occurrences of a specified word from a given string. program5.py text = &quot;python is very very easy&quot;
+words = text.split()
+filtered = [word for word in words if word != &quot;very&quot;]
+print(&quot; &quot;.join(filtered))">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 5: String Content Filtering (Removing Occurrences)</h3>
+                    <p class="desc">Write a Python program to remove all occurrences of a specified word from a given string.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program5.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>text = &quot;Python is very very easy&quot;
+words = text.split()
+filtered = [word for word in words if word != &quot;very&quot;]
+print(&quot; &quot;.join(filtered))</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 6: word frequency counting write a python program to count the total number of words in a given string. program6.py text = &quot;python is easy to learn&quot;
+count = len(text.split())
+print(count)">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 6: Word Frequency Counting</h3>
+                    <p class="desc">Write a Python program to count the total number of words in a given string.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program6.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>text = &quot;Python is easy to learn&quot;
+count = len(text.split())
+print(count)</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 7: punctuation character stripping write a python program to remove all punctuation characters from a given string. program7.py import string
+
+text = &quot;hello, world! welcome.&quot;
+result = text.translate(str.maketrans(&#x27;&#x27;, &#x27;&#x27;, string.punctuation))
+print(result)">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 7: Punctuation Character Stripping</h3>
+                    <p class="desc">Write a Python program to remove all punctuation characters from a given string.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program7.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>import string
+
+text = &quot;Hello, World! Welcome.&quot;
+result = text.translate(str.maketrans(&#x27;&#x27;, &#x27;&#x27;, string.punctuation))
+print(result)</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 8: string tokenization by delimiter write a python program to split a given string into tokens using a specified delimiter. program8.py text = &quot;apple,banana,mango,orange&quot;
+tokens = text.split(&quot;,&quot;)
+print(tokens)">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 8: String Tokenization by Delimiter</h3>
+                    <p class="desc">Write a Python program to split a given string into tokens using a specified delimiter.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program8.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>text = &quot;Apple,Banana,Mango,Orange&quot;
+tokens = text.split(&quot;,&quot;)
+print(tokens)</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 9: string letter case transformations write a python program to convert a given string into uppercase, lowercase, title case, capitalize case, and swap case. program9.py text = &quot;python programming&quot;
+print(text.upper())
+print(text.lower())
+print(text.title())
+print(text.capitalize())
+print(text.swapcase())">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 9: String Letter Case Transformations</h3>
+                    <p class="desc">Write a Python program to convert a given string into uppercase, lowercase, title case, capitalize case, and swap case.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program9.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>text = &quot;Python Programming&quot;
+print(text.upper())
+print(text.lower())
+print(text.title())
+print(text.capitalize())
+print(text.swapcase())</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 10: splitting and joining with custom separator write a python program to split a string into individual words and then join them using a specified separator. program10.py text = &quot;python is easy&quot;
+words = text.split()
+print(words)
+joined = &quot;-&quot;.join(words)
+print(joined)">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 10: Splitting and Joining with Custom Separator</h3>
+                    <p class="desc">Write a Python program to split a string into individual words and then join them using a specified separator.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program10.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>text = &quot;Python is easy&quot;
+words = text.split()
+print(words)
+joined = &quot;-&quot;.join(words)
+print(joined)</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 11: hugging face text summarization write a python program to summarize a given english paragraph into a concise summary using a pre-trained model. program11.py # pip install transformers torch sentencepiece
+from transformers import pipeline
+
+summarizer = pipeline(&quot;summarization&quot;, model=&quot;sshleifer/distilbart-cnn-12-6&quot;)
+text = &quot;your long text here...&quot;
+result = summarizer(text, max_length=60, min_length=20, do_sample=false)
+print(result[0][&quot;summary_text&quot;])">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 11: Hugging Face Text Summarization</h3>
+                    <p class="desc">Write a Python program to summarize a given English paragraph into a concise summary using a pre-trained model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program11.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install transformers torch sentencepiece
+from transformers import pipeline
+
+summarizer = pipeline(&quot;summarization&quot;, model=&quot;sshleifer/distilbart-cnn-12-6&quot;)
+text = &quot;Your long text here...&quot;
+result = summarizer(text, max_length=60, min_length=20, do_sample=False)
+print(result[0][&quot;summary_text&quot;])</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 12: machine translation pipeline write a python program to translate a given english sentence into hindi using a pre-trained model. program12.py # pip install transformers torch sentencepiece
+from transformers import pipeline
+
+translator = pipeline(&quot;translation&quot;, model=&quot;helsinki-nlp/opus-mt-en-fr&quot;)
+text = &quot;artificial intelligence is changing the world.&quot;
+result = translator(text)
+print(result[0][&quot;translation_text&quot;])">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 12: Machine Translation Pipeline</h3>
+                    <p class="desc">Write a Python program to translate a given English sentence into Hindi using a pre-trained model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program12.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install transformers torch sentencepiece
+from transformers import pipeline
+
+translator = pipeline(&quot;translation&quot;, model=&quot;Helsinki-NLP/opus-mt-en-fr&quot;)
+text = &quot;Artificial Intelligence is changing the world.&quot;
+result = translator(text)
+print(result[0][&quot;translation_text&quot;])</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 13: generative paragraph paraphrasing write a python program to paraphrase a given paragraph while preserving its original meaning using a pre-trained model. program13.py # pip install transformers torch sentencepiece
+from transformers import pipeline
+
+paraphraser = pipeline(
+    &quot;text2text-generation&quot;,
+    model=&quot;humarin/chatgpt_paraphraser_on_t5_base&quot;
+)
+text = &quot;python is an easy programming language.&quot;
+result = paraphraser(text)
+print(result[0][&quot;generated_text&quot;])">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 13: Generative Paragraph Paraphrasing</h3>
+                    <p class="desc">Write a Python program to paraphrase a given paragraph while preserving its original meaning using a pre-trained model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program13.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install transformers torch sentencepiece
+from transformers import pipeline
+
+paraphraser = pipeline(
+    &quot;text2text-generation&quot;,
+    model=&quot;humarin/chatgpt_paraphraser_on_T5_base&quot;
+)
+text = &quot;Python is an easy programming language.&quot;
+result = paraphraser(text)
+print(result[0][&quot;generated_text&quot;])</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 14: sentence simplification write a python program to simplify a complex paragraph into easy-to-understand english using a pre-trained model. program14.py # pip install transformers torch sentencepiece
+from transformers import pipeline
+
+simplifier = pipeline(&quot;text2text-generation&quot;, model=&quot;t5-small&quot;)
+text = &quot;simplify: the physician administered medication.&quot;
+result = simplifier(text)
+print(result[0][&quot;generated_text&quot;])">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 14: Sentence Simplification</h3>
+                    <p class="desc">Write a Python program to simplify a complex paragraph into easy-to-understand English using a pre-trained model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program14.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install transformers torch sentencepiece
+from transformers import pipeline
+
+simplifier = pipeline(&quot;text2text-generation&quot;, model=&quot;t5-small&quot;)
+text = &quot;simplify: The physician administered medication.&quot;
+result = simplifier(text)
+print(result[0][&quot;generated_text&quot;])</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 15: grammatical error correction write a python program to identify and correct grammatical errors in a given english paragraph using a pre-trained model. program15.py # pip install transformers torch sentencepiece
+from transformers import pipeline
+
+corrector = pipeline(&quot;text2text-generation&quot;, model=&quot;vennify/t5-base-grammar-correction&quot;)
+text = &quot;grammar: he go to school yesterday.&quot;
+result = corrector(text)
+print(result[0][&quot;generated_text&quot;])">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 15: Grammatical Error Correction</h3>
+                    <p class="desc">Write a Python program to identify and correct grammatical errors in a given English paragraph using a pre-trained model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program15.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install transformers torch sentencepiece
+from transformers import pipeline
+
+corrector = pipeline(&quot;text2text-generation&quot;, model=&quot;vennify/t5-base-grammar-correction&quot;)
+text = &quot;grammar: He go to school yesterday.&quot;
+result = corrector(text)
+print(result[0][&quot;generated_text&quot;])</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 16: generative paragraph expansion write a python program to expand a short paragraph into a more detailed paragraph using a pre-trained model. program16.py # pip install transformers torch sentencepiece
+from transformers import pipeline
+
+generator = pipeline(&quot;text2text-generation&quot;, model=&quot;google/flan-t5-base&quot;)
+text = &quot;expand: ai helps doctors.&quot;
+result = generator(text)
+print(result[0][&quot;generated_text&quot;])">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 16: Generative Paragraph Expansion</h3>
+                    <p class="desc">Write a Python program to expand a short paragraph into a more detailed paragraph using a pre-trained model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program16.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install transformers torch sentencepiece
+from transformers import pipeline
+
+generator = pipeline(&quot;text2text-generation&quot;, model=&quot;google/flan-t5-base&quot;)
+text = &quot;Expand: AI helps doctors.&quot;
+result = generator(text)
+print(result[0][&quot;generated_text&quot;])</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 17: prompt-based paragraph generation write a python program to generate a short paragraph on a given topic using a pre-trained language model. program17.py # pip install transformers torch
+from transformers import pipeline
+
+generator = pipeline(&quot;text-generation&quot;, model=&quot;gpt2&quot;)
+result = generator(&quot;artificial intelligence&quot;, max_length=80)
+print(result[0][&quot;generated_text&quot;])">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 17: Prompt-Based Paragraph Generation</h3>
+                    <p class="desc">Write a Python program to generate a short paragraph on a given topic using a pre-trained language model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program17.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install transformers torch
+from transformers import pipeline
+
+generator = pipeline(&quot;text-generation&quot;, model=&quot;gpt2&quot;)
+result = generator(&quot;Artificial Intelligence&quot;, max_length=80)
+print(result[0][&quot;generated_text&quot;])</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 18: autoregressive sentence completion write a python program to complete an incomplete english sentence based on the given text using a pre-trained model. program18.py # pip install transformers torch
+from transformers import pipeline
+
+generator = pipeline(&quot;text-generation&quot;, model=&quot;gpt2&quot;)
+result = generator(&quot;python is&quot;, max_length=50)
+print(result[0][&quot;generated_text&quot;])">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 18: Autoregressive Sentence Completion</h3>
+                    <p class="desc">Write a Python program to complete an incomplete English sentence based on the given text using a pre-trained model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program18.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install transformers torch
+from transformers import pipeline
+
+generator = pipeline(&quot;text-generation&quot;, model=&quot;gpt2&quot;)
+result = generator(&quot;Python is&quot;, max_length=50)
+print(result[0][&quot;generated_text&quot;])</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 19: extractive question answering write a python program to answer questions based on a given english passage using a pre-trained question-answering model. program19.py # pip install transformers torch
+from transformers import pipeline
+
+qa = pipeline(&quot;question-answering&quot;)
+result = qa(
+    question=&quot;what is the capital of france?&quot;,
+    context=&quot;paris is the capital of france.&quot;
+)
+print(result[&quot;answer&quot;])">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 19: Extractive Question Answering</h3>
+                    <p class="desc">Write a Python program to answer questions based on a given English passage using a pre-trained question-answering model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program19.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install transformers torch
+from transformers import pipeline
+
+qa = pipeline(&quot;question-answering&quot;)
+result = qa(
+    question=&quot;What is the capital of France?&quot;,
+    context=&quot;Paris is the capital of France.&quot;
+)
+print(result[&quot;answer&quot;])</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 20: sentiment analysis classifier write a python program to classify the sentiment of a given english movie review as positive, negative, or neutral using a pre-trained model. program20.py # pip install transformers torch
+from transformers import pipeline
+
+classifier = pipeline(&quot;sentiment-analysis&quot;)
+result = classifier(&quot;i love python.&quot;)
+print(result)">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 20: Sentiment Analysis Classifier</h3>
+                    <p class="desc">Write a Python program to classify the sentiment of a given English movie review as Positive, Negative, or Neutral using a pre-trained model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program20.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install transformers torch
+from transformers import pipeline
+
+classifier = pipeline(&quot;sentiment-analysis&quot;)
+result = classifier(&quot;I love Python.&quot;)
+print(result)</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 21: sequence classification &amp; fine-tuning write a python program to classify a given news article into one of the categories: sports, business, technology, or politics using a pre-trained model. program21.py # pip install transformers torch
+from transformers import pipeline
+
+classifier = pipeline(
+    &quot;text-classification&quot;,
+    model=&quot;distilbert-base-uncased-finetuned-sst-2-english&quot;
+)
+result = classifier(&quot;this product is excellent.&quot;)
+print(result)">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 21: Sequence Classification &amp; Fine-Tuning</h3>
+                    <p class="desc">Write a Python program to classify a given news article into one of the categories: Sports, Business, Technology, or Politics using a pre-trained model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program21.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install transformers torch
+from transformers import pipeline
+
+classifier = pipeline(
+    &quot;text-classification&quot;,
+    model=&quot;distilbert-base-uncased-finetuned-sst-2-english&quot;
+)
+result = classifier(&quot;This product is excellent.&quot;)
+print(result)</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 22: named entity recognition (ner) write a python program to identify and extract the names of persons, organizations, locations, and dates from a given english paragraph using a pre-trained model. program22.py # pip install transformers torch
+from transformers import pipeline
+
+ner = pipeline(&quot;ner&quot;, grouped_entities=true)
+result = ner(&quot;elon musk founded spacex in the united states.&quot;)
+print(result)">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 22: Named Entity Recognition (NER)</h3>
+                    <p class="desc">Write a Python program to identify and extract the names of persons, organizations, locations, and dates from a given English paragraph using a pre-trained model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program22.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install transformers torch
+from transformers import pipeline
+
+ner = pipeline(&quot;ner&quot;, grouped_entities=True)
+result = ner(&quot;Elon Musk founded SpaceX in the United States.&quot;)
+print(result)</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 23: unsupervised keyword extraction write a python program to extract the five most important keywords from a given english document using a pre-trained model. program23.py # pip install keybert sentence-transformers
+from keybert import keybert
+
+kw_model = keybert()
+text = &quot;artificial intelligence and machine learning are transforming healthcare.&quot;
+keywords = kw_model.extract_keywords(text)
+print(keywords)">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 23: Unsupervised Keyword Extraction</h3>
+                    <p class="desc">Write a Python program to extract the five most important keywords from a given English document using a pre-trained model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program23.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install keybert sentence-transformers
+from keybert import KeyBERT
+
+kw_model = KeyBERT()
+text = &quot;Artificial Intelligence and Machine Learning are transforming healthcare.&quot;
+keywords = kw_model.extract_keywords(text)
+print(keywords)</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 24: formal text style rewriting write a python program to rewrite a given english paragraph in a formal writing style using a pre-trained model. program24.py # pip install transformers torch sentencepiece
+from transformers import pipeline
+
+rewriter = pipeline(&quot;text2text-generation&quot;, model=&quot;google/flan-t5-base&quot;)
+text = &quot;rewrite formally: send me the report.&quot;
+result = rewriter(text)
+print(result[0][&quot;generated_text&quot;])">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 24: Formal Text Style Rewriting</h3>
+                    <p class="desc">Write a Python program to rewrite a given English paragraph in a formal writing style using a pre-trained model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program24.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install transformers torch sentencepiece
+from transformers import pipeline
+
+rewriter = pipeline(&quot;text2text-generation&quot;, model=&quot;google/flan-t5-base&quot;)
+text = &quot;Rewrite formally: Send me the report.&quot;
+result = rewriter(text)
+print(result[0][&quot;generated_text&quot;])</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 25: zero-shot topic classification write a python program to identify the primary topic of a given english document from the categories: education, health, technology, business, or sports using a pre-trained model. program25.py # pip install transformers torch
+from transformers import pipeline
+
+classifier = pipeline(&quot;zero-shot-classification&quot;)
+result = classifier(
+    &quot;python is widely used in artificial intelligence.&quot;,
+    candidate_labels=[&quot;technology&quot;, &quot;sports&quot;, &quot;politics&quot;, &quot;health&quot;]
+)
+print(result)">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 25: Zero-Shot Topic Classification</h3>
+                    <p class="desc">Write a Python program to identify the primary topic of a given English document from the categories: Education, Health, Technology, Business, or Sports using a pre-trained model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program25.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install transformers torch
+from transformers import pipeline
+
+classifier = pipeline(&quot;zero-shot-classification&quot;)
+result = classifier(
+    &quot;Python is widely used in Artificial Intelligence.&quot;,
+    candidate_labels=[&quot;Technology&quot;, &quot;Sports&quot;, &quot;Politics&quot;, &quot;Health&quot;]
+)
+print(result)</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 26: sms spam detection classification write a python program to classify a given email message as spam or not spam using a pre-trained model. program26.py # pip install transformers torch
+from transformers import pipeline
+
+classifier = pipeline(
+    &quot;text-classification&quot;,
+    model=&quot;mrm8488/bert-tiny-finetuned-sms-spam-detection&quot;
+)
+result = classifier(&quot;congratulations! you have won a free iphone.&quot;)
+print(result)">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 26: SMS Spam Detection Classification</h3>
+                    <p class="desc">Write a Python program to classify a given email message as Spam or Not Spam using a pre-trained model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program26.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install transformers torch
+from transformers import pipeline
+
+classifier = pipeline(
+    &quot;text-classification&quot;,
+    model=&quot;mrm8488/bert-tiny-finetuned-sms-spam-detection&quot;
+)
+result = classifier(&quot;Congratulations! You have won a free iPhone.&quot;)
+print(result)</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="genai" data-search="program 27: multilingual language detection write a python program to detect the language of a given text from english, hindi, gujarati, french, german, or spanish using a pre-trained model. program27.py # pip install transformers torch sentencepiece
+from transformers import pipeline
+
+detector = pipeline(
+    &quot;text-classification&quot;,
+    model=&quot;papluca/xlm-roberta-base-language-detection&quot;
+)
+result = detector(&quot;bonjour tout le monde&quot;)
+print(result)">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-ai">Gen AI · Python</span>
+                    <h3>Program 27: Multilingual Language Detection</h3>
+                    <p class="desc">Write a Python program to detect the language of a given text from English, Hindi, Gujarati, French, German, or Spanish using a pre-trained model.</p>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">program27.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code># pip install transformers torch sentencepiece
+from transformers import pipeline
+
+detector = pipeline(
+    &quot;text-classification&quot;,
+    model=&quot;papluca/xlm-roberta-base-language-detection&quot;
+)
+result = detector(&quot;Bonjour tout le monde&quot;)
+print(result)</code></pre>
+            </div>
+        </article>
+    </section>
+
+    <section id="php-section">
+        <h2 class="section-title">Scripting with PHP-II (US07MABCA04) — Practical Solutions</h2>
+        
+        <article class="card" data-category="php" data-search="program 1 — temperature difference read 6 am and 6 pm temperatures using an html form. find the absolute difference, check whether both are integers, and round the first temperature to 2 decimal places. index.html &lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;temperature&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;temperature calculation&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;temperature.php&quot;&gt;
+    &lt;label&gt;temperature at 6 am:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;temp1&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label&gt;temperature at 6 pm:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;temp2&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;calculate&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt; temperature.php &lt;?php
+
+$temp1 = $_post[&#x27;temp1&#x27;];
+$temp2 = $_post[&#x27;temp2&#x27;];
+
+// absolute difference
+$difference = abs($temp1 - $temp2);
+
+// check whether temperatures are integers
+if (filter_var($temp1, filter_validate_int) !== false) {
+    $check1 = &quot;6 am temperature is an integer.&quot;;
+} else {
+    $check1 = &quot;6 am temperature is not an integer.&quot;;
+}
+
+if (filter_var($temp2, filter_validate_int) !== false) {
+    $check2 = &quot;6 pm temperature is an integer.&quot;;
+} else {
+    $check2 = &quot;6 pm temperature is not an integer.&quot;;
+}
+
+// round first temperature to 2 decimal places
+$roundedtemp1 = round($temp1, 2);
+
+echo &quot;&lt;h2&gt;temperature result&lt;/h2&gt;&quot;;
+echo &quot;6 am temperature: &quot; . $temp1 . &quot;&lt;br&gt;&quot;;
+echo &quot;6 pm temperature: &quot; . $temp2 . &quot;&lt;br&gt;&quot;;
+echo &quot;absolute difference: &quot; . $difference . &quot;&lt;br&gt;&quot;;
+echo $check1 . &quot;&lt;br&gt;&quot;;
+echo $check2 . &quot;&lt;br&gt;&quot;;
+echo &quot;6 am temperature after rounding: &quot; . $roundedtemp1;
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 1 — Temperature Difference</h3>
+                    <p class="desc">Read 6 AM and 6 PM temperatures using an HTML form. Find the absolute difference, check whether both are integers, and round the first temperature to 2 decimal places.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">index.html</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Temperature&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Temperature Calculation&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;temperature.php&quot;&gt;
+    &lt;label&gt;Temperature at 6 AM:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;temp1&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label&gt;Temperature at 6 PM:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;temp2&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Calculate&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">temperature.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+$temp1 = $_POST[&#x27;temp1&#x27;];
+$temp2 = $_POST[&#x27;temp2&#x27;];
+
+// Absolute difference
+$difference = abs($temp1 - $temp2);
+
+// Check whether temperatures are integers
+if (filter_var($temp1, FILTER_VALIDATE_INT) !== false) {
+    $check1 = &quot;6 AM temperature is an integer.&quot;;
+} else {
+    $check1 = &quot;6 AM temperature is not an integer.&quot;;
+}
+
+if (filter_var($temp2, FILTER_VALIDATE_INT) !== false) {
+    $check2 = &quot;6 PM temperature is an integer.&quot;;
+} else {
+    $check2 = &quot;6 PM temperature is not an integer.&quot;;
+}
+
+// Round first temperature to 2 decimal places
+$roundedTemp1 = round($temp1, 2);
+
+echo &quot;&lt;h2&gt;Temperature Result&lt;/h2&gt;&quot;;
+echo &quot;6 AM Temperature: &quot; . $temp1 . &quot;&lt;br&gt;&quot;;
+echo &quot;6 PM Temperature: &quot; . $temp2 . &quot;&lt;br&gt;&quot;;
+echo &quot;Absolute Difference: &quot; . $difference . &quot;&lt;br&gt;&quot;;
+echo $check1 . &quot;&lt;br&gt;&quot;;
+echo $check2 . &quot;&lt;br&gt;&quot;;
+echo &quot;6 AM Temperature after rounding: &quot; . $roundedTemp1;
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 2 — birthdate formatting read the birthdate and print it in different formats using php date format specifiers. index.html &lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;birthdate&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;birthdate format&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;birthdate.php&quot;&gt;
+    &lt;label&gt;enter birthdate:&lt;/label&gt;
+    &lt;input type=&quot;date&quot; name=&quot;birthdate&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;display date&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt; birthdate.php &lt;?php
+
+$birthdate = $_post[&#x27;birthdate&#x27;];
+
+$date = new datetime($birthdate);
+
+echo &quot;&lt;h2&gt;birthdate in different formats&lt;/h2&gt;&quot;;
+
+echo &quot;format 1 (d-m-y): &quot; . $date-&gt;format(&quot;d-m-y&quot;) . &quot;&lt;br&gt;&quot;;
+echo &quot;format 2 (d/m/y): &quot; . $date-&gt;format(&quot;d/m/y&quot;) . &quot;&lt;br&gt;&quot;;
+echo &quot;format 3 (d m y): &quot; . $date-&gt;format(&quot;d m y&quot;) . &quot;&lt;br&gt;&quot;;
+echo &quot;format 4 (d f y): &quot; . $date-&gt;format(&quot;d f y&quot;) . &quot;&lt;br&gt;&quot;;
+echo &quot;format 5 (l, d f y): &quot; . $date-&gt;format(&quot;l, d f y&quot;) . &quot;&lt;br&gt;&quot;;
+echo &quot;format 6 (y-m-d): &quot; . $date-&gt;format(&quot;y-m-d&quot;) . &quot;&lt;br&gt;&quot;;
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 2 — Birthdate Formatting</h3>
+                    <p class="desc">Read the birthdate and print it in different formats using PHP date format specifiers.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">index.html</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Birthdate&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Birthdate Format&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;birthdate.php&quot;&gt;
+    &lt;label&gt;Enter Birthdate:&lt;/label&gt;
+    &lt;input type=&quot;date&quot; name=&quot;birthdate&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Display Date&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">birthdate.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+$birthdate = $_POST[&#x27;birthdate&#x27;];
+
+$date = new DateTime($birthdate);
+
+echo &quot;&lt;h2&gt;Birthdate in Different Formats&lt;/h2&gt;&quot;;
+
+echo &quot;Format 1 (d-m-Y): &quot; . $date-&gt;format(&quot;d-m-Y&quot;) . &quot;&lt;br&gt;&quot;;
+echo &quot;Format 2 (d/m/Y): &quot; . $date-&gt;format(&quot;d/m/Y&quot;) . &quot;&lt;br&gt;&quot;;
+echo &quot;Format 3 (d M Y): &quot; . $date-&gt;format(&quot;d M Y&quot;) . &quot;&lt;br&gt;&quot;;
+echo &quot;Format 4 (d F Y): &quot; . $date-&gt;format(&quot;d F Y&quot;) . &quot;&lt;br&gt;&quot;;
+echo &quot;Format 5 (l, d F Y): &quot; . $date-&gt;format(&quot;l, d F Y&quot;) . &quot;&lt;br&gt;&quot;;
+echo &quot;Format 6 (Y-m-d): &quot; . $date-&gt;format(&quot;Y-m-d&quot;) . &quot;&lt;br&gt;&quot;;
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 3 — college name string operations count characters, check whether the last word is &#x27;college&#x27; case-insensitively, and replace &#x27;college&#x27; with &#x27;university&#x27;. index.html &lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;college name&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;college name&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;college.php&quot;&gt;
+    &lt;label&gt;enter college name:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;college&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;submit&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt; college.php &lt;?php
+
+$college = trim($_post[&#x27;college&#x27;]);
+
+// number of characters
+$characters = strlen($college);
+
+// convert string into words
+$words = preg_split(&#x27;/\s+/&#x27;, $college);
+
+// get last word
+$lastword = end($words);
+
+echo &quot;&lt;h2&gt;college details&lt;/h2&gt;&quot;;
+echo &quot;college name: &quot; . $college . &quot;&lt;br&gt;&quot;;
+echo &quot;number of characters: &quot; . $characters . &quot;&lt;br&gt;&quot;;
+
+// case-insensitive check
+if (strcasecmp($lastword, &quot;college&quot;) == 0) {
+    echo &quot;last word is &#x27;college&#x27;.&lt;br&gt;&quot;;
+
+    // replace last occurrence of college
+    $newcollege = preg_replace(
+        &#x27;/college$/i&#x27;,
+        &#x27;university&#x27;,
+        $college
+    );
+
+    echo &quot;after replacement: &quot; . $newcollege;
+} else {
+    echo &quot;last word is not &#x27;college&#x27;.&lt;br&gt;&quot;;
+    echo &quot;no replacement required.&quot;;
+}
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 3 — College Name String Operations</h3>
+                    <p class="desc">Count characters, check whether the last word is &#x27;college&#x27; case-insensitively, and replace &#x27;college&#x27; with &#x27;university&#x27;.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">index.html</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;College Name&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;College Name&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;college.php&quot;&gt;
+    &lt;label&gt;Enter College Name:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;college&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Submit&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">college.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+$college = trim($_POST[&#x27;college&#x27;]);
+
+// Number of characters
+$characters = strlen($college);
+
+// Convert string into words
+$words = preg_split(&#x27;/\s+/&#x27;, $college);
+
+// Get last word
+$lastWord = end($words);
+
+echo &quot;&lt;h2&gt;College Details&lt;/h2&gt;&quot;;
+echo &quot;College Name: &quot; . $college . &quot;&lt;br&gt;&quot;;
+echo &quot;Number of Characters: &quot; . $characters . &quot;&lt;br&gt;&quot;;
+
+// Case-insensitive check
+if (strcasecmp($lastWord, &quot;college&quot;) == 0) {
+    echo &quot;Last word is &#x27;college&#x27;.&lt;br&gt;&quot;;
+
+    // Replace last occurrence of college
+    $newCollege = preg_replace(
+        &#x27;/college$/i&#x27;,
+        &#x27;university&#x27;,
+        $college
+    );
+
+    echo &quot;After Replacement: &quot; . $newCollege;
+} else {
+    echo &quot;Last word is not &#x27;college&#x27;.&lt;br&gt;&quot;;
+    echo &quot;No replacement required.&quot;;
+}
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 4 — cookie remember the username even after the browser is closed and reopened. the cookie is valid for 1 day. index.html &lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;cookie example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;login form&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;first.php&quot;&gt;
+    &lt;label&gt;username:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;username&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label&gt;password:&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;password&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;login&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt; first.php &lt;?php
+
+$username = $_post[&#x27;username&#x27;];
+
+// cookie valid for 1 day
+setcookie(&quot;username&quot;, $username, time() + (24 * 60 * 60), &quot;/&quot;);
+
+echo &quot;&lt;h2&gt;hello &quot; . htmlspecialchars($username) . &quot;&lt;/h2&gt;&quot;;
+echo &quot;&lt;p&gt;your username has been stored in a cookie for 1 day.&lt;/p&gt;&quot;;
+echo &#x27;&lt;a href=&quot;second.php&quot;&gt;check cookie&lt;/a&gt;&#x27;;
+
+?&gt; second.php &lt;?php
+
+if (isset($_cookie[&#x27;username&#x27;])) {
+    $username = $_cookie[&#x27;username&#x27;];
+    echo &quot;&lt;h2&gt;hello &quot; . htmlspecialchars($username) . &quot;, your cookie is still active!&lt;/h2&gt;&quot;;
+} else {
+    echo &quot;&lt;h2&gt;cookie has expired or does not exist.&lt;/h2&gt;&quot;;
+}
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 4 — Cookie</h3>
+                    <p class="desc">Remember the username even after the browser is closed and reopened. The cookie is valid for 1 day.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">index.html</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Cookie Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Login Form&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;first.php&quot;&gt;
+    &lt;label&gt;Username:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;username&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label&gt;Password:&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;password&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Login&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">first.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+$username = $_POST[&#x27;username&#x27;];
+
+// Cookie valid for 1 day
+setcookie(&quot;username&quot;, $username, time() + (24 * 60 * 60), &quot;/&quot;);
+
+echo &quot;&lt;h2&gt;Hello &quot; . htmlspecialchars($username) . &quot;&lt;/h2&gt;&quot;;
+echo &quot;&lt;p&gt;Your username has been stored in a cookie for 1 day.&lt;/p&gt;&quot;;
+echo &#x27;&lt;a href=&quot;second.php&quot;&gt;Check Cookie&lt;/a&gt;&#x27;;
+
+?&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">second.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+if (isset($_COOKIE[&#x27;username&#x27;])) {
+    $username = $_COOKIE[&#x27;username&#x27;];
+    echo &quot;&lt;h2&gt;Hello &quot; . htmlspecialchars($username) . &quot;, your cookie is still active!&lt;/h2&gt;&quot;;
+} else {
+    echo &quot;&lt;h2&gt;Cookie has expired or does not exist.&lt;/h2&gt;&quot;;
+}
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 5 — session remember the username while the browser session is active without permanently storing it like a 1-day cookie. index.html &lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;session example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;login form&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;first.php&quot;&gt;
+    &lt;label&gt;username:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;username&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label&gt;password:&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;password&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;login&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt; first.php &lt;?php
+
+session_start();
+
+$username = $_post[&#x27;username&#x27;];
+$_session[&#x27;username&#x27;] = $username;
+
+echo &quot;&lt;h2&gt;hello &quot; . htmlspecialchars($username) . &quot;&lt;/h2&gt;&quot;;
+echo &quot;&lt;p&gt;your session has been started.&lt;/p&gt;&quot;;
+echo &#x27;&lt;a href=&quot;second.php&quot;&gt;check session&lt;/a&gt;&#x27;;
+
+?&gt; second.php &lt;?php
+
+session_start();
+
+if (isset($_session[&#x27;username&#x27;])) {
+    $username = $_session[&#x27;username&#x27;];
+    echo &quot;&lt;h2&gt;hello &quot; . htmlspecialchars($username) . &quot;, your session is active!&lt;/h2&gt;&quot;;
+} else {
+    echo &quot;&lt;h2&gt;session is not defined.&lt;/h2&gt;&quot;;
+}
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 5 — Session</h3>
+                    <p class="desc">Remember the username while the browser session is active without permanently storing it like a 1-day cookie.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">index.html</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Session Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Login Form&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;first.php&quot;&gt;
+    &lt;label&gt;Username:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;username&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label&gt;Password:&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;password&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Login&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">first.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+session_start();
+
+$username = $_POST[&#x27;username&#x27;];
+$_SESSION[&#x27;username&#x27;] = $username;
+
+echo &quot;&lt;h2&gt;Hello &quot; . htmlspecialchars($username) . &quot;&lt;/h2&gt;&quot;;
+echo &quot;&lt;p&gt;Your session has been started.&lt;/p&gt;&quot;;
+echo &#x27;&lt;a href=&quot;second.php&quot;&gt;Check Session&lt;/a&gt;&#x27;;
+
+?&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">second.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+session_start();
+
+if (isset($_SESSION[&#x27;username&#x27;])) {
+    $username = $_SESSION[&#x27;username&#x27;];
+    echo &quot;&lt;h2&gt;Hello &quot; . htmlspecialchars($username) . &quot;, your session is active!&lt;/h2&gt;&quot;;
+} else {
+    echo &quot;&lt;h2&gt;Session is not defined.&lt;/h2&gt;&quot;;
+}
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 6 — text file handling manage a text file log.txt with operations for append, display, and delete. index.html &lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;visitor log&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;visitor log&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;first.php&quot;&gt;
+    &lt;label&gt;visitor name:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;name&quot;&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label&gt;select operation:&lt;/label&gt;
+    &lt;select name=&quot;operation&quot;&gt;
+        &lt;option value=&quot;append&quot;&gt;append&lt;/option&gt;
+        &lt;option value=&quot;display&quot;&gt;display&lt;/option&gt;
+        &lt;option value=&quot;delete&quot;&gt;delete file&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;submit&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt; first.php &lt;?php
+
+$file = &quot;log.txt&quot;;
+$operation = $_post[&#x27;operation&#x27;];
+
+if ($operation == &quot;append&quot;) {
+    $name = trim($_post[&#x27;name&#x27;]);
+
+    if ($name != &quot;&quot;) {
+        // open file in append mode
+        $fp = fopen($file, &quot;a&quot;);
+
+        // write visitor name
+        fwrite($fp, $name . php_eol);
+        fclose($fp);
+
+        echo &quot;&lt;h3&gt;visitor name added successfully.&lt;/h3&gt;&quot;;
+    } else {
+        echo &quot;&lt;h3&gt;please enter visitor name.&lt;/h3&gt;&quot;;
+    }
+} elseif ($operation == &quot;display&quot;) {
+    if (file_exists($file)) {
+        $fp = fopen($file, &quot;r&quot;);
+
+        echo &quot;&lt;h2&gt;visitor list&lt;/h2&gt;&quot;;
+        echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+        echo &quot;&lt;tr&gt;&lt;th&gt;no.&lt;/th&gt;&lt;th&gt;visitor name&lt;/th&gt;&lt;/tr&gt;&quot;;
+
+        $count = 1;
+        while (($line = fgets($fp)) !== false) {
+            echo &quot;&lt;tr&gt;&quot;;
+            echo &quot;&lt;td&gt;&quot; . $count . &quot;&lt;/td&gt;&quot;;
+            echo &quot;&lt;td&gt;&quot; . htmlspecialchars(trim($line)) . &quot;&lt;/td&gt;&quot;;
+            echo &quot;&lt;/tr&gt;&quot;;
+            $count++;
+        }
+
+        echo &quot;&lt;/table&gt;&quot;;
+        fclose($fp);
+    } else {
+        echo &quot;&lt;h3&gt;log file does not exist.&lt;/h3&gt;&quot;;
+    }
+} elseif ($operation == &quot;delete&quot;) {
+    if (file_exists($file)) {
+        unlink($file);
+        echo &quot;&lt;h3&gt;log file deleted successfully.&lt;/h3&gt;&quot;;
+    } else {
+        echo &quot;&lt;h3&gt;log file does not exist.&lt;/h3&gt;&quot;;
+    }
+}
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 6 — Text File Handling</h3>
+                    <p class="desc">Manage a text file log.txt with operations for append, display, and delete.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">index.html</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Visitor Log&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Visitor Log&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;first.php&quot;&gt;
+    &lt;label&gt;Visitor Name:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;name&quot;&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label&gt;Select Operation:&lt;/label&gt;
+    &lt;select name=&quot;operation&quot;&gt;
+        &lt;option value=&quot;append&quot;&gt;Append&lt;/option&gt;
+        &lt;option value=&quot;display&quot;&gt;Display&lt;/option&gt;
+        &lt;option value=&quot;delete&quot;&gt;Delete File&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Submit&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">first.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+$file = &quot;log.txt&quot;;
+$operation = $_POST[&#x27;operation&#x27;];
+
+if ($operation == &quot;append&quot;) {
+    $name = trim($_POST[&#x27;name&#x27;]);
+
+    if ($name != &quot;&quot;) {
+        // Open file in append mode
+        $fp = fopen($file, &quot;a&quot;);
+
+        // Write visitor name
+        fwrite($fp, $name . PHP_EOL);
+        fclose($fp);
+
+        echo &quot;&lt;h3&gt;Visitor name added successfully.&lt;/h3&gt;&quot;;
+    } else {
+        echo &quot;&lt;h3&gt;Please enter visitor name.&lt;/h3&gt;&quot;;
+    }
+} elseif ($operation == &quot;display&quot;) {
+    if (file_exists($file)) {
+        $fp = fopen($file, &quot;r&quot;);
+
+        echo &quot;&lt;h2&gt;Visitor List&lt;/h2&gt;&quot;;
+        echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+        echo &quot;&lt;tr&gt;&lt;th&gt;No.&lt;/th&gt;&lt;th&gt;Visitor Name&lt;/th&gt;&lt;/tr&gt;&quot;;
+
+        $count = 1;
+        while (($line = fgets($fp)) !== false) {
+            echo &quot;&lt;tr&gt;&quot;;
+            echo &quot;&lt;td&gt;&quot; . $count . &quot;&lt;/td&gt;&quot;;
+            echo &quot;&lt;td&gt;&quot; . htmlspecialchars(trim($line)) . &quot;&lt;/td&gt;&quot;;
+            echo &quot;&lt;/tr&gt;&quot;;
+            $count++;
+        }
+
+        echo &quot;&lt;/table&gt;&quot;;
+        fclose($fp);
+    } else {
+        echo &quot;&lt;h3&gt;Log file does not exist.&lt;/h3&gt;&quot;;
+    }
+} elseif ($operation == &quot;delete&quot;) {
+    if (file_exists($file)) {
+        unlink($file);
+        echo &quot;&lt;h3&gt;Log file deleted successfully.&lt;/h3&gt;&quot;;
+    } else {
+        echo &quot;&lt;h3&gt;Log file does not exist.&lt;/h3&gt;&quot;;
+    }
+}
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 7 — profile picture upload read enrolment number and profile picture, rename the picture using the enrolment number, and store it in htdocs/images. index.html &lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;profile picture upload&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;student profile picture&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot;
+      action=&quot;upload.php&quot;
+      enctype=&quot;multipart/form-data&quot;&gt;
+
+    &lt;label&gt;enrolment number:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;enrolment&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label&gt;profile picture:&lt;/label&gt;
+    &lt;input type=&quot;file&quot;
+           name=&quot;profile&quot;
+           accept=&quot;image/*&quot;
+           required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;upload&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt; upload.php &lt;?php
+
+$enrolment = $_post[&#x27;enrolment&#x27;];
+
+$filename = $_files[&#x27;profile&#x27;][&#x27;name&#x27;];
+$filetmpname = $_files[&#x27;profile&#x27;][&#x27;tmp_name&#x27;];
+$fileerror = $_files[&#x27;profile&#x27;][&#x27;error&#x27;];
+
+if ($fileerror == 0) {
+    // get original file extension
+    $extension = pathinfo($filename, pathinfo_extension);
+
+    // new file name
+    $newfilename = $enrolment . &quot;.&quot; . $extension;
+
+    // destination folder
+    $destination = &quot;c:/xampp/htdocs/images/&quot; . $newfilename;
+
+    // move uploaded file
+    if (move_uploaded_file($filetmpname, $destination)) {
+        echo &quot;&lt;h2&gt;profile picture uploaded successfully.&lt;/h2&gt;&quot;;
+        echo &quot;enrolment number: &quot; . htmlspecialchars($enrolment) . &quot;&lt;br&gt;&quot;;
+        echo &quot;file name: &quot; . htmlspecialchars($newfilename);
+    } else {
+        echo &quot;&lt;h2&gt;file upload failed.&lt;/h2&gt;&quot;;
+    }
+} else {
+    echo &quot;&lt;h2&gt;error while uploading file.&lt;/h2&gt;&quot;;
+}
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 7 — Profile Picture Upload</h3>
+                    <p class="desc">Read enrolment number and profile picture, rename the picture using the enrolment number, and store it in htdocs/images.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">index.html</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Profile Picture Upload&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Student Profile Picture&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot;
+      action=&quot;upload.php&quot;
+      enctype=&quot;multipart/form-data&quot;&gt;
+
+    &lt;label&gt;Enrolment Number:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;enrolment&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label&gt;Profile Picture:&lt;/label&gt;
+    &lt;input type=&quot;file&quot;
+           name=&quot;profile&quot;
+           accept=&quot;image/*&quot;
+           required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Upload&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">upload.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+$enrolment = $_POST[&#x27;enrolment&#x27;];
+
+$fileName = $_FILES[&#x27;profile&#x27;][&#x27;name&#x27;];
+$fileTmpName = $_FILES[&#x27;profile&#x27;][&#x27;tmp_name&#x27;];
+$fileError = $_FILES[&#x27;profile&#x27;][&#x27;error&#x27;];
+
+if ($fileError == 0) {
+    // Get original file extension
+    $extension = pathinfo($fileName, PATHINFO_EXTENSION);
+
+    // New file name
+    $newFileName = $enrolment . &quot;.&quot; . $extension;
+
+    // Destination folder
+    $destination = &quot;C:/xampp/htdocs/images/&quot; . $newFileName;
+
+    // Move uploaded file
+    if (move_uploaded_file($fileTmpName, $destination)) {
+        echo &quot;&lt;h2&gt;Profile picture uploaded successfully.&lt;/h2&gt;&quot;;
+        echo &quot;Enrolment Number: &quot; . htmlspecialchars($enrolment) . &quot;&lt;br&gt;&quot;;
+        echo &quot;File Name: &quot; . htmlspecialchars($newFileName);
+    } else {
+        echo &quot;&lt;h2&gt;File upload failed.&lt;/h2&gt;&quot;;
+    }
+} else {
+    echo &quot;&lt;h2&gt;Error while uploading file.&lt;/h2&gt;&quot;;
+}
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 8 — student result using oop create a student class with public properties, constructor, private calc() and res() methods, private result properties, and public disp() method. student.php &lt;?php
+
+class student
+{
+    // public properties
+    public $enrolment_no;
+    public $name;
+    public $marks;
+
+    // private properties
+    private $total;
+    private $perc;
+    private $result;
+
+    // constructor
+    public function __construct($enrolment_no, $name, $marks)
+    {
+        $this-&gt;enrolment_no = $enrolment_no;
+        $this-&gt;name = $name;
+        $this-&gt;marks = $marks;
+    }
+
+    // calculate total and percentage
+    private function calc()
+    {
+        $this-&gt;total = array_sum($this-&gt;marks);
+        $this-&gt;perc = $this-&gt;total / 5;
+    }
+
+    // calculate result
+    private function res()
+    {
+        $this-&gt;result = &quot;pass&quot;;
+
+        // if any subject mark is less than 35
+        foreach ($this-&gt;marks as $mark) {
+            if ($mark &lt; 35) {
+                $this-&gt;result = &quot;fail&quot;;
+                break;
+            }
+        }
+    }
+
+    // display student information
+    public function disp()
+    {
+        // call private methods
+        $this-&gt;calc();
+        $this-&gt;res();
+
+        echo &quot;&lt;h2&gt;student result&lt;/h2&gt;&quot;;
+        echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;enrolment no.&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . htmlspecialchars($this-&gt;enrolment_no) . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;name&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . htmlspecialchars($this-&gt;name) . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;subject 1&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $this-&gt;marks[0] . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;subject 2&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $this-&gt;marks[1] . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;subject 3&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $this-&gt;marks[2] . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;subject 4&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $this-&gt;marks[3] . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;subject 5&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $this-&gt;marks[4] . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;total&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $this-&gt;total . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;percentage&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $this-&gt;perc . &quot;%&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;result&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $this-&gt;result . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;/table&gt;&quot;;
+    }
+}
+
+// create object
+$student = new student(
+    &quot;spu001&quot;,
+    &quot;rahul patel&quot;,
+    array(78, 85, 69, 72, 88)
+);
+
+// display result
+$student-&gt;disp();
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 8 — Student Result Using OOP</h3>
+                    <p class="desc">Create a Student class with public properties, constructor, private calc() and res() methods, private result properties, and public disp() method.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">student.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+class Student
+{
+    // Public properties
+    public $enrolment_no;
+    public $name;
+    public $marks;
+
+    // Private properties
+    private $total;
+    private $perc;
+    private $result;
+
+    // Constructor
+    public function __construct($enrolment_no, $name, $marks)
+    {
+        $this-&gt;enrolment_no = $enrolment_no;
+        $this-&gt;name = $name;
+        $this-&gt;marks = $marks;
+    }
+
+    // Calculate total and percentage
+    private function calc()
+    {
+        $this-&gt;total = array_sum($this-&gt;marks);
+        $this-&gt;perc = $this-&gt;total / 5;
+    }
+
+    // Calculate result
+    private function res()
+    {
+        $this-&gt;result = &quot;PASS&quot;;
+
+        // If any subject mark is less than 35
+        foreach ($this-&gt;marks as $mark) {
+            if ($mark &lt; 35) {
+                $this-&gt;result = &quot;FAIL&quot;;
+                break;
+            }
+        }
+    }
+
+    // Display student information
+    public function disp()
+    {
+        // Call private methods
+        $this-&gt;calc();
+        $this-&gt;res();
+
+        echo &quot;&lt;h2&gt;Student Result&lt;/h2&gt;&quot;;
+        echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;Enrolment No.&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . htmlspecialchars($this-&gt;enrolment_no) . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;Name&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . htmlspecialchars($this-&gt;name) . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;Subject 1&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $this-&gt;marks[0] . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;Subject 2&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $this-&gt;marks[1] . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;Subject 3&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $this-&gt;marks[2] . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;Subject 4&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $this-&gt;marks[3] . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;Subject 5&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $this-&gt;marks[4] . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;Total&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $this-&gt;total . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;Percentage&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $this-&gt;perc . &quot;%&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;th&gt;Result&lt;/th&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $this-&gt;result . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+
+        echo &quot;&lt;/table&gt;&quot;;
+    }
+}
+
+// Create object
+$student = new Student(
+    &quot;SPU001&quot;,
+    &quot;Rahul Patel&quot;,
+    array(78, 85, 69, 72, 88)
+);
+
+// Display result
+$student-&gt;disp();
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 9 — database setup &amp; common connection create the lybca database, employee table, and common db.php connection file used across 9(a)–9(k). sql setup (phpmyadmin) create database lybca;
+
+create table employee
+(
+    empid int(3) primary key,
+    ename varchar(35),
+    deptcode char(1),
+    joiningdate date,
+    gender char(1)
+); db.php &lt;?php
+
+$conn = mysqli_connect(
+    &quot;localhost&quot;,
+    &quot;root&quot;,
+    &quot;&quot;,
+    &quot;lybca&quot;
+);
+
+if (!$conn) {
+    die(&quot;database connection failed: &quot; . mysqli_connect_error());
+}
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 9 — Database Setup &amp; Common Connection</h3>
+                    <p class="desc">Create the LYBCA database, employee table, and common db.php connection file used across 9(A)–9(K).</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">SQL Setup (phpMyAdmin)</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>CREATE DATABASE LYBCA;
+
+CREATE TABLE employee
+(
+    Empid INT(3) PRIMARY KEY,
+    Ename VARCHAR(35),
+    Deptcode CHAR(1),
+    JoiningDate DATE,
+    Gender CHAR(1)
+);</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">db.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+$conn = mysqli_connect(
+    &quot;localhost&quot;,
+    &quot;root&quot;,
+    &quot;&quot;,
+    &quot;LYBCA&quot;
+);
+
+if (!$conn) {
+    die(&quot;Database connection failed: &quot; . mysqli_connect_error());
+}
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 9(a) — insert employee record html form to read employee details and insert them into the employee table. insert.html &lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;insert employee&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;employee registration&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;insert.php&quot;&gt;
+    employee id:
+    &lt;input type=&quot;text&quot; name=&quot;empid&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    employee name:
+    &lt;input type=&quot;text&quot; name=&quot;ename&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    department:
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;a&quot;&gt; admin
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;s&quot;&gt; sales
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;f&quot;&gt; finance
+    &lt;br&gt;&lt;br&gt;
+
+    joining date:
+    &lt;input type=&quot;date&quot; name=&quot;joiningdate&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    gender:
+    &lt;select name=&quot;gender&quot;&gt;
+        &lt;option value=&quot;m&quot;&gt;male&lt;/option&gt;
+        &lt;option value=&quot;f&quot;&gt;female&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;insert&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt; insert.php &lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_post[&#x27;empid&#x27;];
+$ename = $_post[&#x27;ename&#x27;];
+$deptcode = $_post[&#x27;deptcode&#x27;];
+$joiningdate = $_post[&#x27;joiningdate&#x27;];
+$gender = $_post[&#x27;gender&#x27;];
+
+$sql = &quot;insert into employee
+        values
+        (&#x27;$empid&#x27;, &#x27;$ename&#x27;, &#x27;$deptcode&#x27;, &#x27;$joiningdate&#x27;, &#x27;$gender&#x27;)&quot;;
+
+if (mysqli_query($conn, $sql)) {
+    echo &quot;&lt;h3&gt;employee record inserted successfully.&lt;/h3&gt;&quot;;
+} else {
+    echo &quot;error: &quot; . mysqli_error($conn);
+}
+
+mysqli_close($conn);
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 9(A) — Insert Employee Record</h3>
+                    <p class="desc">HTML form to read employee details and insert them into the employee table.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">insert.html</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Insert Employee&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Employee Registration&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;insert.php&quot;&gt;
+    Employee ID:
+    &lt;input type=&quot;text&quot; name=&quot;empid&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    Employee Name:
+    &lt;input type=&quot;text&quot; name=&quot;ename&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    Department:
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;A&quot;&gt; Admin
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;S&quot;&gt; Sales
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;F&quot;&gt; Finance
+    &lt;br&gt;&lt;br&gt;
+
+    Joining Date:
+    &lt;input type=&quot;date&quot; name=&quot;joiningdate&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    Gender:
+    &lt;select name=&quot;gender&quot;&gt;
+        &lt;option value=&quot;M&quot;&gt;Male&lt;/option&gt;
+        &lt;option value=&quot;F&quot;&gt;Female&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Insert&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">insert.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_POST[&#x27;empid&#x27;];
+$ename = $_POST[&#x27;ename&#x27;];
+$deptcode = $_POST[&#x27;deptcode&#x27;];
+$joiningdate = $_POST[&#x27;joiningdate&#x27;];
+$gender = $_POST[&#x27;gender&#x27;];
+
+$sql = &quot;INSERT INTO employee
+        VALUES
+        (&#x27;$empid&#x27;, &#x27;$ename&#x27;, &#x27;$deptcode&#x27;, &#x27;$joiningdate&#x27;, &#x27;$gender&#x27;)&quot;;
+
+if (mysqli_query($conn, $sql)) {
+    echo &quot;&lt;h3&gt;Employee record inserted successfully.&lt;/h3&gt;&quot;;
+} else {
+    echo &quot;Error: &quot; . mysqli_error($conn);
+}
+
+mysqli_close($conn);
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 9(b) — check whether employee exists read empid and display &#x27;record exists&#x27; or &#x27;record does not exist&#x27;. check.html &lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;check employee&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;check employee record&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;check.php&quot;&gt;
+    employee id:
+    &lt;input type=&quot;text&quot; name=&quot;empid&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;check&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt; check.php &lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_post[&#x27;empid&#x27;];
+
+$sql = &quot;select * from employee where empid = &#x27;$empid&#x27;&quot;;
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) &gt; 0) {
+    echo &quot;&lt;h3&gt;record exists&lt;/h3&gt;&quot;;
+} else {
+    echo &quot;&lt;h3&gt;record does not exist&lt;/h3&gt;&quot;;
+}
+
+mysqli_close($conn);
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 9(B) — Check Whether Employee Exists</h3>
+                    <p class="desc">Read empid and display &#x27;Record exists&#x27; or &#x27;Record does not exist&#x27;.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">check.html</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Check Employee&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Check Employee Record&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;check.php&quot;&gt;
+    Employee ID:
+    &lt;input type=&quot;text&quot; name=&quot;empid&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Check&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">check.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_POST[&#x27;empid&#x27;];
+
+$sql = &quot;SELECT * FROM employee WHERE Empid = &#x27;$empid&#x27;&quot;;
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) &gt; 0) {
+    echo &quot;&lt;h3&gt;Record exists&lt;/h3&gt;&quot;;
+} else {
+    echo &quot;&lt;h3&gt;Record does not exist&lt;/h3&gt;&quot;;
+}
+
+mysqli_close($conn);
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 9(c) — insert if new / update if existing insert a new employee or update an existing one, displaying the record before and after updating. update.html &lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;insert or update&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;employee details&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;update.php&quot;&gt;
+    employee id:
+    &lt;input type=&quot;text&quot; name=&quot;empid&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    employee name:
+    &lt;input type=&quot;text&quot; name=&quot;ename&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    department:
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;a&quot;&gt; admin
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;s&quot;&gt; sales
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;f&quot;&gt; finance
+    &lt;br&gt;&lt;br&gt;
+
+    joining date:
+    &lt;input type=&quot;date&quot; name=&quot;joiningdate&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    gender:
+    &lt;select name=&quot;gender&quot;&gt;
+        &lt;option value=&quot;m&quot;&gt;male&lt;/option&gt;
+        &lt;option value=&quot;f&quot;&gt;female&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;submit&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt; update.php &lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_post[&#x27;empid&#x27;];
+$ename = $_post[&#x27;ename&#x27;];
+$deptcode = $_post[&#x27;deptcode&#x27;];
+$joiningdate = $_post[&#x27;joiningdate&#x27;];
+$gender = $_post[&#x27;gender&#x27;];
+
+// check record
+$sql = &quot;select * from employee where empid=&#x27;$empid&#x27;&quot;;
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) &gt; 0) {
+    // display before
+    $row = mysqli_fetch_assoc($result);
+
+    echo &quot;&lt;h2&gt;record before updating&lt;/h2&gt;&quot;;
+    echo &quot;employee id: &quot; . $row[&#x27;empid&#x27;] . &quot;&lt;br&gt;&quot;;
+    echo &quot;name: &quot; . $row[&#x27;ename&#x27;] . &quot;&lt;br&gt;&quot;;
+    echo &quot;department: &quot; . $row[&#x27;deptcode&#x27;] . &quot;&lt;br&gt;&quot;;
+    echo &quot;joining date: &quot; . $row[&#x27;joiningdate&#x27;] . &quot;&lt;br&gt;&quot;;
+    echo &quot;gender: &quot; . $row[&#x27;gender&#x27;] . &quot;&lt;br&gt;&lt;br&gt;&quot;;
+
+    // update
+    $sql = &quot;update employee set
+            ename=&#x27;$ename&#x27;,
+            deptcode=&#x27;$deptcode&#x27;,
+            joiningdate=&#x27;$joiningdate&#x27;,
+            gender=&#x27;$gender&#x27;
+            where empid=&#x27;$empid&#x27;&quot;;
+
+    mysqli_query($conn, $sql);
+
+    // display after
+    $sql = &quot;select * from employee where empid=&#x27;$empid&#x27;&quot;;
+    $result = mysqli_query($conn, $sql);
+    $row = mysqli_fetch_assoc($result);
+
+    echo &quot;&lt;h2&gt;record after updating&lt;/h2&gt;&quot;;
+    echo &quot;employee id: &quot; . $row[&#x27;empid&#x27;] . &quot;&lt;br&gt;&quot;;
+    echo &quot;name: &quot; . $row[&#x27;ename&#x27;] . &quot;&lt;br&gt;&quot;;
+    echo &quot;department: &quot; . $row[&#x27;deptcode&#x27;] . &quot;&lt;br&gt;&quot;;
+    echo &quot;joining date: &quot; . $row[&#x27;joiningdate&#x27;] . &quot;&lt;br&gt;&quot;;
+    echo &quot;gender: &quot; . $row[&#x27;gender&#x27;] . &quot;&lt;br&gt;&quot;;
+} else {
+    // insert new record
+    $sql = &quot;insert into employee
+            values
+            (&#x27;$empid&#x27;,&#x27;$ename&#x27;,&#x27;$deptcode&#x27;,&#x27;$joiningdate&#x27;,&#x27;$gender&#x27;)&quot;;
+
+    mysqli_query($conn, $sql);
+    echo &quot;&lt;h3&gt;new record inserted successfully.&lt;/h3&gt;&quot;;
+}
+
+mysqli_close($conn);
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 9(C) — Insert if New / Update if Existing</h3>
+                    <p class="desc">Insert a new employee or update an existing one, displaying the record before and after updating.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">update.html</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Insert or Update&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Employee Details&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;update.php&quot;&gt;
+    Employee ID:
+    &lt;input type=&quot;text&quot; name=&quot;empid&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    Employee Name:
+    &lt;input type=&quot;text&quot; name=&quot;ename&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    Department:
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;A&quot;&gt; Admin
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;S&quot;&gt; Sales
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;F&quot;&gt; Finance
+    &lt;br&gt;&lt;br&gt;
+
+    Joining Date:
+    &lt;input type=&quot;date&quot; name=&quot;joiningdate&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    Gender:
+    &lt;select name=&quot;gender&quot;&gt;
+        &lt;option value=&quot;M&quot;&gt;Male&lt;/option&gt;
+        &lt;option value=&quot;F&quot;&gt;Female&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Submit&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">update.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_POST[&#x27;empid&#x27;];
+$ename = $_POST[&#x27;ename&#x27;];
+$deptcode = $_POST[&#x27;deptcode&#x27;];
+$joiningdate = $_POST[&#x27;joiningdate&#x27;];
+$gender = $_POST[&#x27;gender&#x27;];
+
+// Check record
+$sql = &quot;SELECT * FROM employee WHERE Empid=&#x27;$empid&#x27;&quot;;
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) &gt; 0) {
+    // Display BEFORE
+    $row = mysqli_fetch_assoc($result);
+
+    echo &quot;&lt;h2&gt;Record Before Updating&lt;/h2&gt;&quot;;
+    echo &quot;Employee ID: &quot; . $row[&#x27;Empid&#x27;] . &quot;&lt;br&gt;&quot;;
+    echo &quot;Name: &quot; . $row[&#x27;Ename&#x27;] . &quot;&lt;br&gt;&quot;;
+    echo &quot;Department: &quot; . $row[&#x27;Deptcode&#x27;] . &quot;&lt;br&gt;&quot;;
+    echo &quot;Joining Date: &quot; . $row[&#x27;JoiningDate&#x27;] . &quot;&lt;br&gt;&quot;;
+    echo &quot;Gender: &quot; . $row[&#x27;Gender&#x27;] . &quot;&lt;br&gt;&lt;br&gt;&quot;;
+
+    // Update
+    $sql = &quot;UPDATE employee SET
+            Ename=&#x27;$ename&#x27;,
+            Deptcode=&#x27;$deptcode&#x27;,
+            JoiningDate=&#x27;$joiningdate&#x27;,
+            Gender=&#x27;$gender&#x27;
+            WHERE Empid=&#x27;$empid&#x27;&quot;;
+
+    mysqli_query($conn, $sql);
+
+    // Display AFTER
+    $sql = &quot;SELECT * FROM employee WHERE Empid=&#x27;$empid&#x27;&quot;;
+    $result = mysqli_query($conn, $sql);
+    $row = mysqli_fetch_assoc($result);
+
+    echo &quot;&lt;h2&gt;Record After Updating&lt;/h2&gt;&quot;;
+    echo &quot;Employee ID: &quot; . $row[&#x27;Empid&#x27;] . &quot;&lt;br&gt;&quot;;
+    echo &quot;Name: &quot; . $row[&#x27;Ename&#x27;] . &quot;&lt;br&gt;&quot;;
+    echo &quot;Department: &quot; . $row[&#x27;Deptcode&#x27;] . &quot;&lt;br&gt;&quot;;
+    echo &quot;Joining Date: &quot; . $row[&#x27;JoiningDate&#x27;] . &quot;&lt;br&gt;&quot;;
+    echo &quot;Gender: &quot; . $row[&#x27;Gender&#x27;] . &quot;&lt;br&gt;&quot;;
+} else {
+    // Insert new record
+    $sql = &quot;INSERT INTO employee
+            VALUES
+            (&#x27;$empid&#x27;,&#x27;$ename&#x27;,&#x27;$deptcode&#x27;,&#x27;$joiningdate&#x27;,&#x27;$gender&#x27;)&quot;;
+
+    mysqli_query($conn, $sql);
+    echo &quot;&lt;h3&gt;New record inserted successfully.&lt;/h3&gt;&quot;;
+}
+
+mysqli_close($conn);
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 9(d) — display first record (form layout) fetch the first employee record and display it in form layout. firstrecord.php &lt;?php
+
+include &quot;db.php&quot;;
+
+$sql = &quot;select * from employee limit 1&quot;;
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) &gt; 0) {
+    $row = mysqli_fetch_assoc($result);
+
+    echo &quot;&lt;h2&gt;first employee record&lt;/h2&gt;&quot;;
+    echo &quot;employee id: &quot; . $row[&#x27;empid&#x27;] . &quot;&lt;br&gt;&lt;br&gt;&quot;;
+    echo &quot;employee name: &quot; . $row[&#x27;ename&#x27;] . &quot;&lt;br&gt;&lt;br&gt;&quot;;
+    echo &quot;department: &quot; . $row[&#x27;deptcode&#x27;] . &quot;&lt;br&gt;&lt;br&gt;&quot;;
+    echo &quot;joining date: &quot; . $row[&#x27;joiningdate&#x27;] . &quot;&lt;br&gt;&lt;br&gt;&quot;;
+    echo &quot;gender: &quot; . $row[&#x27;gender&#x27;];
+} else {
+    echo &quot;no records found.&quot;;
+}
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 9(D) — Display First Record (Form Layout)</h3>
+                    <p class="desc">Fetch the first employee record and display it in form layout.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">firstrecord.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+include &quot;db.php&quot;;
+
+$sql = &quot;SELECT * FROM employee LIMIT 1&quot;;
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) &gt; 0) {
+    $row = mysqli_fetch_assoc($result);
+
+    echo &quot;&lt;h2&gt;First Employee Record&lt;/h2&gt;&quot;;
+    echo &quot;Employee ID: &quot; . $row[&#x27;Empid&#x27;] . &quot;&lt;br&gt;&lt;br&gt;&quot;;
+    echo &quot;Employee Name: &quot; . $row[&#x27;Ename&#x27;] . &quot;&lt;br&gt;&lt;br&gt;&quot;;
+    echo &quot;Department: &quot; . $row[&#x27;Deptcode&#x27;] . &quot;&lt;br&gt;&lt;br&gt;&quot;;
+    echo &quot;Joining Date: &quot; . $row[&#x27;JoiningDate&#x27;] . &quot;&lt;br&gt;&lt;br&gt;&quot;;
+    echo &quot;Gender: &quot; . $row[&#x27;Gender&#x27;];
+} else {
+    echo &quot;No records found.&quot;;
+}
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 9(e) — display first record (table layout) fetch the first employee record and display it in tabular format. firsttable.php &lt;?php
+
+include &quot;db.php&quot;;
+
+$sql = &quot;select * from employee limit 1&quot;;
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) &gt; 0) {
+    $row = mysqli_fetch_assoc($result);
+
+    echo &quot;&lt;h2&gt;first employee record&lt;/h2&gt;&quot;;
+    echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;th&gt;employee id&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;employee name&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;department&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;joining date&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;gender&lt;/th&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;empid&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;ename&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;deptcode&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;joiningdate&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;gender&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+
+    echo &quot;&lt;/table&gt;&quot;;
+} else {
+    echo &quot;no records found.&quot;;
+}
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 9(E) — Display First Record (Table Layout)</h3>
+                    <p class="desc">Fetch the first employee record and display it in tabular format.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">firsttable.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+include &quot;db.php&quot;;
+
+$sql = &quot;SELECT * FROM employee LIMIT 1&quot;;
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) &gt; 0) {
+    $row = mysqli_fetch_assoc($result);
+
+    echo &quot;&lt;h2&gt;First Employee Record&lt;/h2&gt;&quot;;
+    echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;th&gt;Employee ID&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;Employee Name&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;Department&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;Joining Date&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;Gender&lt;/th&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Empid&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Ename&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Deptcode&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;JoiningDate&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Gender&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+
+    echo &quot;&lt;/table&gt;&quot;;
+} else {
+    echo &quot;No records found.&quot;;
+}
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 9(f) — display employees by gender read gender, display all employees of that gender, and print the total number. gender.html &lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;employee gender&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;employee details by gender&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;gender.php&quot;&gt;
+    select gender:
+    &lt;select name=&quot;gender&quot;&gt;
+        &lt;option value=&quot;m&quot;&gt;male&lt;/option&gt;
+        &lt;option value=&quot;f&quot;&gt;female&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;display&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt; gender.php &lt;?php
+
+include &quot;db.php&quot;;
+
+$gender = $_post[&#x27;gender&#x27;];
+
+$sql = &quot;select * from employee where gender=&#x27;$gender&#x27;&quot;;
+$result = mysqli_query($conn, $sql);
+
+echo &quot;&lt;h2&gt;employee details&lt;/h2&gt;&quot;;
+echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+echo &quot;&lt;tr&gt;&quot;;
+echo &quot;&lt;th&gt;emp id&lt;/th&gt;&quot;;
+echo &quot;&lt;th&gt;name&lt;/th&gt;&quot;;
+echo &quot;&lt;th&gt;department&lt;/th&gt;&quot;;
+echo &quot;&lt;th&gt;joining date&lt;/th&gt;&quot;;
+echo &quot;&lt;th&gt;gender&lt;/th&gt;&quot;;
+echo &quot;&lt;/tr&gt;&quot;;
+
+$count = 0;
+while ($row = mysqli_fetch_assoc($result)) {
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;empid&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;ename&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;deptcode&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;joiningdate&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;gender&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+    $count++;
+}
+
+echo &quot;&lt;/table&gt;&quot;;
+echo &quot;&lt;h3&gt;total employees: &quot; . $count . &quot;&lt;/h3&gt;&quot;;
+
+mysqli_close($conn);
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 9(F) — Display Employees by Gender</h3>
+                    <p class="desc">Read gender, display all employees of that gender, and print the total number.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">gender.html</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Employee Gender&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Employee Details by Gender&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;gender.php&quot;&gt;
+    Select Gender:
+    &lt;select name=&quot;gender&quot;&gt;
+        &lt;option value=&quot;M&quot;&gt;Male&lt;/option&gt;
+        &lt;option value=&quot;F&quot;&gt;Female&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Display&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">gender.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+include &quot;db.php&quot;;
+
+$gender = $_POST[&#x27;gender&#x27;];
+
+$sql = &quot;SELECT * FROM employee WHERE Gender=&#x27;$gender&#x27;&quot;;
+$result = mysqli_query($conn, $sql);
+
+echo &quot;&lt;h2&gt;Employee Details&lt;/h2&gt;&quot;;
+echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+echo &quot;&lt;tr&gt;&quot;;
+echo &quot;&lt;th&gt;Emp ID&lt;/th&gt;&quot;;
+echo &quot;&lt;th&gt;Name&lt;/th&gt;&quot;;
+echo &quot;&lt;th&gt;Department&lt;/th&gt;&quot;;
+echo &quot;&lt;th&gt;Joining Date&lt;/th&gt;&quot;;
+echo &quot;&lt;th&gt;Gender&lt;/th&gt;&quot;;
+echo &quot;&lt;/tr&gt;&quot;;
+
+$count = 0;
+while ($row = mysqli_fetch_assoc($result)) {
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Empid&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Ename&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Deptcode&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;JoiningDate&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Gender&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+    $count++;
+}
+
+echo &quot;&lt;/table&gt;&quot;;
+echo &quot;&lt;h3&gt;Total Employees: &quot; . $count . &quot;&lt;/h3&gt;&quot;;
+
+mysqli_close($conn);
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 9(g) — highlight newly inserted employee display records before and after insertion in separate tables and highlight the inserted employee&#x27;s row in pink in both tables. insert_highlight.html &lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;employee insert&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;insert employee&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;insert_highlight.php&quot;&gt;
+    employee id:
+    &lt;input type=&quot;text&quot; name=&quot;empid&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    employee name:
+    &lt;input type=&quot;text&quot; name=&quot;ename&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    department:
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;a&quot;&gt; admin
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;s&quot;&gt; sales
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;f&quot;&gt; finance
+    &lt;br&gt;&lt;br&gt;
+
+    joining date:
+    &lt;input type=&quot;date&quot; name=&quot;joiningdate&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    gender:
+    &lt;select name=&quot;gender&quot;&gt;
+        &lt;option value=&quot;m&quot;&gt;male&lt;/option&gt;
+        &lt;option value=&quot;f&quot;&gt;female&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;insert&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt; insert_highlight.php &lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_post[&#x27;empid&#x27;];
+$ename = $_post[&#x27;ename&#x27;];
+$deptcode = $_post[&#x27;deptcode&#x27;];
+$joiningdate = $_post[&#x27;joiningdate&#x27;];
+$gender = $_post[&#x27;gender&#x27;];
+
+// get records before insertion
+$before = mysqli_query($conn, &quot;select * from employee&quot;);
+
+// insert new record
+$sql = &quot;insert into employee
+        values
+        (&#x27;$empid&#x27;,&#x27;$ename&#x27;,&#x27;$deptcode&#x27;,&#x27;$joiningdate&#x27;,&#x27;$gender&#x27;)&quot;;
+
+mysqli_query($conn, $sql);
+
+// display before table
+echo &quot;&lt;h2&gt;records before inserting&lt;/h2&gt;&quot;;
+echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+echo &quot;&lt;tr&gt;
+        &lt;th&gt;emp id&lt;/th&gt;
+        &lt;th&gt;name&lt;/th&gt;
+        &lt;th&gt;department&lt;/th&gt;
+        &lt;th&gt;joining date&lt;/th&gt;
+        &lt;th&gt;gender&lt;/th&gt;
+      &lt;/tr&gt;&quot;;
+
+while ($row = mysqli_fetch_assoc($before)) {
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;empid&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;ename&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;deptcode&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;joiningdate&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;gender&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+}
+
+// highlight newly inserted employee
+echo &quot;&lt;tr style=&#x27;background-color:pink&#x27;&gt;&quot;;
+echo &quot;&lt;td&gt;&quot; . $empid . &quot;&lt;/td&gt;&quot;;
+echo &quot;&lt;td&gt;&quot; . $ename . &quot;&lt;/td&gt;&quot;;
+echo &quot;&lt;td&gt;&quot; . $deptcode . &quot;&lt;/td&gt;&quot;;
+echo &quot;&lt;td&gt;&quot; . $joiningdate . &quot;&lt;/td&gt;&quot;;
+echo &quot;&lt;td&gt;&quot; . $gender . &quot;&lt;/td&gt;&quot;;
+echo &quot;&lt;/tr&gt;&quot;;
+echo &quot;&lt;/table&gt;&quot;;
+
+// display after table
+echo &quot;&lt;h2&gt;records after inserting&lt;/h2&gt;&quot;;
+$after = mysqli_query($conn, &quot;select * from employee&quot;);
+
+echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+echo &quot;&lt;tr&gt;
+        &lt;th&gt;emp id&lt;/th&gt;
+        &lt;th&gt;name&lt;/th&gt;
+        &lt;th&gt;department&lt;/th&gt;
+        &lt;th&gt;joining date&lt;/th&gt;
+        &lt;th&gt;gender&lt;/th&gt;
+      &lt;/tr&gt;&quot;;
+
+while ($row = mysqli_fetch_assoc($after)) {
+    if ($row[&#x27;empid&#x27;] == $empid) {
+        echo &quot;&lt;tr style=&#x27;background-color:pink&#x27;&gt;&quot;;
+    } else {
+        echo &quot;&lt;tr&gt;&quot;;
+    }
+
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;empid&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;ename&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;deptcode&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;joiningdate&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;gender&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+}
+
+echo &quot;&lt;/table&gt;&quot;;
+
+mysqli_close($conn);
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 9(G) — Highlight Newly Inserted Employee</h3>
+                    <p class="desc">Display records before and after insertion in separate tables and highlight the inserted employee&#x27;s row in pink in both tables.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">insert_highlight.html</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Employee Insert&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Insert Employee&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;insert_highlight.php&quot;&gt;
+    Employee ID:
+    &lt;input type=&quot;text&quot; name=&quot;empid&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    Employee Name:
+    &lt;input type=&quot;text&quot; name=&quot;ename&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    Department:
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;A&quot;&gt; Admin
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;S&quot;&gt; Sales
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;F&quot;&gt; Finance
+    &lt;br&gt;&lt;br&gt;
+
+    Joining Date:
+    &lt;input type=&quot;date&quot; name=&quot;joiningdate&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    Gender:
+    &lt;select name=&quot;gender&quot;&gt;
+        &lt;option value=&quot;M&quot;&gt;Male&lt;/option&gt;
+        &lt;option value=&quot;F&quot;&gt;Female&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Insert&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">insert_highlight.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_POST[&#x27;empid&#x27;];
+$ename = $_POST[&#x27;ename&#x27;];
+$deptcode = $_POST[&#x27;deptcode&#x27;];
+$joiningdate = $_POST[&#x27;joiningdate&#x27;];
+$gender = $_POST[&#x27;gender&#x27;];
+
+// Get records BEFORE insertion
+$before = mysqli_query($conn, &quot;SELECT * FROM employee&quot;);
+
+// Insert new record
+$sql = &quot;INSERT INTO employee
+        VALUES
+        (&#x27;$empid&#x27;,&#x27;$ename&#x27;,&#x27;$deptcode&#x27;,&#x27;$joiningdate&#x27;,&#x27;$gender&#x27;)&quot;;
+
+mysqli_query($conn, $sql);
+
+// Display BEFORE table
+echo &quot;&lt;h2&gt;Records Before Inserting&lt;/h2&gt;&quot;;
+echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+echo &quot;&lt;tr&gt;
+        &lt;th&gt;Emp ID&lt;/th&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Department&lt;/th&gt;
+        &lt;th&gt;Joining Date&lt;/th&gt;
+        &lt;th&gt;Gender&lt;/th&gt;
+      &lt;/tr&gt;&quot;;
+
+while ($row = mysqli_fetch_assoc($before)) {
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Empid&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Ename&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Deptcode&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;JoiningDate&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Gender&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+}
+
+// Highlight newly inserted employee
+echo &quot;&lt;tr style=&#x27;background-color:pink&#x27;&gt;&quot;;
+echo &quot;&lt;td&gt;&quot; . $empid . &quot;&lt;/td&gt;&quot;;
+echo &quot;&lt;td&gt;&quot; . $ename . &quot;&lt;/td&gt;&quot;;
+echo &quot;&lt;td&gt;&quot; . $deptcode . &quot;&lt;/td&gt;&quot;;
+echo &quot;&lt;td&gt;&quot; . $joiningdate . &quot;&lt;/td&gt;&quot;;
+echo &quot;&lt;td&gt;&quot; . $gender . &quot;&lt;/td&gt;&quot;;
+echo &quot;&lt;/tr&gt;&quot;;
+echo &quot;&lt;/table&gt;&quot;;
+
+// Display AFTER table
+echo &quot;&lt;h2&gt;Records After Inserting&lt;/h2&gt;&quot;;
+$after = mysqli_query($conn, &quot;SELECT * FROM employee&quot;);
+
+echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+echo &quot;&lt;tr&gt;
+        &lt;th&gt;Emp ID&lt;/th&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Department&lt;/th&gt;
+        &lt;th&gt;Joining Date&lt;/th&gt;
+        &lt;th&gt;Gender&lt;/th&gt;
+      &lt;/tr&gt;&quot;;
+
+while ($row = mysqli_fetch_assoc($after)) {
+    if ($row[&#x27;Empid&#x27;] == $empid) {
+        echo &quot;&lt;tr style=&#x27;background-color:pink&#x27;&gt;&quot;;
+    } else {
+        echo &quot;&lt;tr&gt;&quot;;
+    }
+
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Empid&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Ename&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Deptcode&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;JoiningDate&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Gender&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+}
+
+echo &quot;&lt;/table&gt;&quot;;
+
+mysqli_close($conn);
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 9(h) — insert if not existing, otherwise display existing record insert a record when it does not exist; otherwise display the existing employee&#x27;s details. insert_or_display.html &lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;employee record&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;employee details&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;insert_or_display.php&quot;&gt;
+    employee id:
+    &lt;input type=&quot;text&quot; name=&quot;empid&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    employee name:
+    &lt;input type=&quot;text&quot; name=&quot;ename&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    department:
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;a&quot;&gt; admin
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;s&quot;&gt; sales
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;f&quot;&gt; finance
+    &lt;br&gt;&lt;br&gt;
+
+    joining date:
+    &lt;input type=&quot;date&quot; name=&quot;joiningdate&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    gender:
+    &lt;select name=&quot;gender&quot;&gt;
+        &lt;option value=&quot;m&quot;&gt;male&lt;/option&gt;
+        &lt;option value=&quot;f&quot;&gt;female&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;submit&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt; insert_or_display.php &lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_post[&#x27;empid&#x27;];
+$ename = $_post[&#x27;ename&#x27;];
+$deptcode = $_post[&#x27;deptcode&#x27;];
+$joiningdate = $_post[&#x27;joiningdate&#x27;];
+$gender = $_post[&#x27;gender&#x27;];
+
+$sql = &quot;select * from employee where empid=&#x27;$empid&#x27;&quot;;
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) &gt; 0) {
+    // existing record
+    $row = mysqli_fetch_assoc($result);
+
+    echo &quot;&lt;h2&gt;record already exists&lt;/h2&gt;&quot;;
+    echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;th&gt;employee id&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;name&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;department&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;joining date&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;gender&lt;/th&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;empid&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;ename&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;deptcode&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;joiningdate&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;gender&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+    echo &quot;&lt;/table&gt;&quot;;
+} else {
+    // insert new record
+    $sql = &quot;insert into employee
+            values
+            (&#x27;$empid&#x27;,&#x27;$ename&#x27;,&#x27;$deptcode&#x27;,&#x27;$joiningdate&#x27;,&#x27;$gender&#x27;)&quot;;
+
+    if (mysqli_query($conn, $sql)) {
+        echo &quot;&lt;h3&gt;new employee record inserted successfully.&lt;/h3&gt;&quot;;
+    } else {
+        echo &quot;error: &quot; . mysqli_error($conn);
+    }
+}
+
+mysqli_close($conn);
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 9(H) — Insert If Not Existing, Otherwise Display Existing Record</h3>
+                    <p class="desc">Insert a record when it does not exist; otherwise display the existing employee&#x27;s details.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">insert_or_display.html</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Employee Record&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Employee Details&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;insert_or_display.php&quot;&gt;
+    Employee ID:
+    &lt;input type=&quot;text&quot; name=&quot;empid&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    Employee Name:
+    &lt;input type=&quot;text&quot; name=&quot;ename&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    Department:
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;A&quot;&gt; Admin
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;S&quot;&gt; Sales
+    &lt;input type=&quot;radio&quot; name=&quot;deptcode&quot; value=&quot;F&quot;&gt; Finance
+    &lt;br&gt;&lt;br&gt;
+
+    Joining Date:
+    &lt;input type=&quot;date&quot; name=&quot;joiningdate&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    Gender:
+    &lt;select name=&quot;gender&quot;&gt;
+        &lt;option value=&quot;M&quot;&gt;Male&lt;/option&gt;
+        &lt;option value=&quot;F&quot;&gt;Female&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Submit&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">insert_or_display.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_POST[&#x27;empid&#x27;];
+$ename = $_POST[&#x27;ename&#x27;];
+$deptcode = $_POST[&#x27;deptcode&#x27;];
+$joiningdate = $_POST[&#x27;joiningdate&#x27;];
+$gender = $_POST[&#x27;gender&#x27;];
+
+$sql = &quot;SELECT * FROM employee WHERE Empid=&#x27;$empid&#x27;&quot;;
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) &gt; 0) {
+    // Existing record
+    $row = mysqli_fetch_assoc($result);
+
+    echo &quot;&lt;h2&gt;Record Already Exists&lt;/h2&gt;&quot;;
+    echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;th&gt;Employee ID&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;Name&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;Department&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;Joining Date&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;Gender&lt;/th&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Empid&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Ename&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Deptcode&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;JoiningDate&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Gender&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+    echo &quot;&lt;/table&gt;&quot;;
+} else {
+    // Insert new record
+    $sql = &quot;INSERT INTO employee
+            VALUES
+            (&#x27;$empid&#x27;,&#x27;$ename&#x27;,&#x27;$deptcode&#x27;,&#x27;$joiningdate&#x27;,&#x27;$gender&#x27;)&quot;;
+
+    if (mysqli_query($conn, $sql)) {
+        echo &quot;&lt;h3&gt;New employee record inserted successfully.&lt;/h3&gt;&quot;;
+    } else {
+        echo &quot;Error: &quot; . mysqli_error($conn);
+    }
+}
+
+mysqli_close($conn);
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 9(i) — separate male and female tables display two separate tables—one for male employees and another for female employees—with summary counts. gender_tables.php &lt;?php
+
+include &quot;db.php&quot;;
+
+// male employees
+$male = mysqli_query(
+    $conn,
+    &quot;select * from employee where gender=&#x27;m&#x27;&quot;
+);
+
+echo &quot;&lt;h2&gt;male employees&lt;/h2&gt;&quot;;
+echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+echo &quot;&lt;tr&gt;
+        &lt;th&gt;employee id&lt;/th&gt;
+        &lt;th&gt;name&lt;/th&gt;
+        &lt;th&gt;department&lt;/th&gt;
+        &lt;th&gt;joining date&lt;/th&gt;
+        &lt;th&gt;gender&lt;/th&gt;
+      &lt;/tr&gt;&quot;;
+
+$malecount = 0;
+while ($row = mysqli_fetch_assoc($male)) {
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;empid&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;ename&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;deptcode&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;joiningdate&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;gender&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+    $malecount++;
+}
+echo &quot;&lt;/table&gt;&quot;;
+echo &quot;&lt;h3&gt;total male employees: &quot; . $malecount . &quot;&lt;/h3&gt;&quot;;
+
+// female employees
+$female = mysqli_query(
+    $conn,
+    &quot;select * from employee where gender=&#x27;f&#x27;&quot;
+);
+
+echo &quot;&lt;h2&gt;female employees&lt;/h2&gt;&quot;;
+echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+echo &quot;&lt;tr&gt;
+        &lt;th&gt;employee id&lt;/th&gt;
+        &lt;th&gt;name&lt;/th&gt;
+        &lt;th&gt;department&lt;/th&gt;
+        &lt;th&gt;joining date&lt;/th&gt;
+        &lt;th&gt;gender&lt;/th&gt;
+      &lt;/tr&gt;&quot;;
+
+$femalecount = 0;
+while ($row = mysqli_fetch_assoc($female)) {
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;empid&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;ename&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;deptcode&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;joiningdate&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;gender&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+    $femalecount++;
+}
+echo &quot;&lt;/table&gt;&quot;;
+echo &quot;&lt;h3&gt;total female employees: &quot; . $femalecount . &quot;&lt;/h3&gt;&quot;;
+
+// summary
+echo &quot;&lt;h2&gt;summary&lt;/h2&gt;&quot;;
+echo &quot;male employees: &quot; . $malecount . &quot;&lt;br&gt;&quot;;
+echo &quot;female employees: &quot; . $femalecount . &quot;&lt;br&gt;&quot;;
+echo &quot;total employees: &quot; . ($malecount + $femalecount);
+
+mysqli_close($conn);
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 9(I) — Separate Male and Female Tables</h3>
+                    <p class="desc">Display two separate tables—one for male employees and another for female employees—with summary counts.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">gender_tables.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+include &quot;db.php&quot;;
+
+// Male employees
+$male = mysqli_query(
+    $conn,
+    &quot;SELECT * FROM employee WHERE Gender=&#x27;M&#x27;&quot;
+);
+
+echo &quot;&lt;h2&gt;Male Employees&lt;/h2&gt;&quot;;
+echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+echo &quot;&lt;tr&gt;
+        &lt;th&gt;Employee ID&lt;/th&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Department&lt;/th&gt;
+        &lt;th&gt;Joining Date&lt;/th&gt;
+        &lt;th&gt;Gender&lt;/th&gt;
+      &lt;/tr&gt;&quot;;
+
+$maleCount = 0;
+while ($row = mysqli_fetch_assoc($male)) {
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Empid&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Ename&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Deptcode&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;JoiningDate&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Gender&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+    $maleCount++;
+}
+echo &quot;&lt;/table&gt;&quot;;
+echo &quot;&lt;h3&gt;Total Male Employees: &quot; . $maleCount . &quot;&lt;/h3&gt;&quot;;
+
+// Female employees
+$female = mysqli_query(
+    $conn,
+    &quot;SELECT * FROM employee WHERE Gender=&#x27;F&#x27;&quot;
+);
+
+echo &quot;&lt;h2&gt;Female Employees&lt;/h2&gt;&quot;;
+echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+echo &quot;&lt;tr&gt;
+        &lt;th&gt;Employee ID&lt;/th&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Department&lt;/th&gt;
+        &lt;th&gt;Joining Date&lt;/th&gt;
+        &lt;th&gt;Gender&lt;/th&gt;
+      &lt;/tr&gt;&quot;;
+
+$femaleCount = 0;
+while ($row = mysqli_fetch_assoc($female)) {
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Empid&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Ename&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Deptcode&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;JoiningDate&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Gender&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+    $femaleCount++;
+}
+echo &quot;&lt;/table&gt;&quot;;
+echo &quot;&lt;h3&gt;Total Female Employees: &quot; . $femaleCount . &quot;&lt;/h3&gt;&quot;;
+
+// Summary
+echo &quot;&lt;h2&gt;Summary&lt;/h2&gt;&quot;;
+echo &quot;Male Employees: &quot; . $maleCount . &quot;&lt;br&gt;&quot;;
+echo &quot;Female Employees: &quot; . $femaleCount . &quot;&lt;br&gt;&quot;;
+echo &quot;Total Employees: &quot; . ($maleCount + $femaleCount);
+
+mysqli_close($conn);
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 9(j) — fetch employee into form and update enter employee id, fetch the employee record into an html form, allow changes except employee id, and update the database. edit.html &lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;edit employee&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;search employee&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;edit.php&quot;&gt;
+    employee id:
+    &lt;input type=&quot;text&quot; name=&quot;empid&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;search&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt; edit.php &lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_post[&#x27;empid&#x27;];
+$sql = &quot;select * from employee where empid=&#x27;$empid&#x27;&quot;;
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) &gt; 0) {
+    $row = mysqli_fetch_assoc($result);
+?&gt;
+
+&lt;h2&gt;edit employee details&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;save.php&quot;&gt;
+    employee id:
+    &lt;input type=&quot;text&quot;
+           name=&quot;empid&quot;
+           value=&quot;&lt;?php echo $row[&#x27;empid&#x27;]; ?&gt;&quot;
+           readonly&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    employee name:
+    &lt;input type=&quot;text&quot;
+           name=&quot;ename&quot;
+           value=&quot;&lt;?php echo $row[&#x27;ename&#x27;]; ?&gt;&quot;&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    department:
+    &lt;input type=&quot;radio&quot;
+           name=&quot;deptcode&quot;
+           value=&quot;a&quot;
+           &lt;?php if ($row[&#x27;deptcode&#x27;] == &#x27;a&#x27;) echo &quot;checked&quot;; ?&gt;&gt; admin
+    &lt;input type=&quot;radio&quot;
+           name=&quot;deptcode&quot;
+           value=&quot;s&quot;
+           &lt;?php if ($row[&#x27;deptcode&#x27;] == &#x27;s&#x27;) echo &quot;checked&quot;; ?&gt;&gt; sales
+    &lt;input type=&quot;radio&quot;
+           name=&quot;deptcode&quot;
+           value=&quot;f&quot;
+           &lt;?php if ($row[&#x27;deptcode&#x27;] == &#x27;f&#x27;) echo &quot;checked&quot;; ?&gt;&gt; finance
+    &lt;br&gt;&lt;br&gt;
+
+    joining date:
+    &lt;input type=&quot;date&quot;
+           name=&quot;joiningdate&quot;
+           value=&quot;&lt;?php echo $row[&#x27;joiningdate&#x27;]; ?&gt;&quot;&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    gender:
+    &lt;select name=&quot;gender&quot;&gt;
+        &lt;option value=&quot;m&quot; &lt;?php if ($row[&#x27;gender&#x27;] == &#x27;m&#x27;) echo &quot;selected&quot;; ?&gt;&gt;male&lt;/option&gt;
+        &lt;option value=&quot;f&quot; &lt;?php if ($row[&#x27;gender&#x27;] == &#x27;f&#x27;) echo &quot;selected&quot;; ?&gt;&gt;female&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;update&quot;&gt;
+&lt;/form&gt;
+
+&lt;?php
+} else {
+    echo &quot;&lt;h3&gt;employee record not found.&lt;/h3&gt;&quot;;
+}
+
+mysqli_close($conn);
+
+?&gt; save.php &lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_post[&#x27;empid&#x27;];
+$ename = $_post[&#x27;ename&#x27;];
+$deptcode = $_post[&#x27;deptcode&#x27;];
+$joiningdate = $_post[&#x27;joiningdate&#x27;];
+$gender = $_post[&#x27;gender&#x27;];
+
+$sql = &quot;update employee set
+        ename=&#x27;$ename&#x27;,
+        deptcode=&#x27;$deptcode&#x27;,
+        joiningdate=&#x27;$joiningdate&#x27;,
+        gender=&#x27;$gender&#x27;
+        where empid=&#x27;$empid&#x27;&quot;;
+
+if (mysqli_query($conn, $sql)) {
+    echo &quot;&lt;h3&gt;employee record updated successfully.&lt;/h3&gt;&quot;;
+} else {
+    echo &quot;error: &quot; . mysqli_error($conn);
+}
+
+mysqli_close($conn);
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 9(J) — Fetch Employee into Form and Update</h3>
+                    <p class="desc">Enter employee ID, fetch the employee record into an HTML form, allow changes except Employee ID, and update the database.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">edit.html</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Edit Employee&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Search Employee&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;edit.php&quot;&gt;
+    Employee ID:
+    &lt;input type=&quot;text&quot; name=&quot;empid&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Search&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">edit.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_POST[&#x27;empid&#x27;];
+$sql = &quot;SELECT * FROM employee WHERE Empid=&#x27;$empid&#x27;&quot;;
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) &gt; 0) {
+    $row = mysqli_fetch_assoc($result);
+?&gt;
+
+&lt;h2&gt;Edit Employee Details&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;save.php&quot;&gt;
+    Employee ID:
+    &lt;input type=&quot;text&quot;
+           name=&quot;empid&quot;
+           value=&quot;&lt;?php echo $row[&#x27;Empid&#x27;]; ?&gt;&quot;
+           readonly&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    Employee Name:
+    &lt;input type=&quot;text&quot;
+           name=&quot;ename&quot;
+           value=&quot;&lt;?php echo $row[&#x27;Ename&#x27;]; ?&gt;&quot;&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    Department:
+    &lt;input type=&quot;radio&quot;
+           name=&quot;deptcode&quot;
+           value=&quot;A&quot;
+           &lt;?php if ($row[&#x27;Deptcode&#x27;] == &#x27;A&#x27;) echo &quot;checked&quot;; ?&gt;&gt; Admin
+    &lt;input type=&quot;radio&quot;
+           name=&quot;deptcode&quot;
+           value=&quot;S&quot;
+           &lt;?php if ($row[&#x27;Deptcode&#x27;] == &#x27;S&#x27;) echo &quot;checked&quot;; ?&gt;&gt; Sales
+    &lt;input type=&quot;radio&quot;
+           name=&quot;deptcode&quot;
+           value=&quot;F&quot;
+           &lt;?php if ($row[&#x27;Deptcode&#x27;] == &#x27;F&#x27;) echo &quot;checked&quot;; ?&gt;&gt; Finance
+    &lt;br&gt;&lt;br&gt;
+
+    Joining Date:
+    &lt;input type=&quot;date&quot;
+           name=&quot;joiningdate&quot;
+           value=&quot;&lt;?php echo $row[&#x27;JoiningDate&#x27;]; ?&gt;&quot;&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    Gender:
+    &lt;select name=&quot;gender&quot;&gt;
+        &lt;option value=&quot;M&quot; &lt;?php if ($row[&#x27;Gender&#x27;] == &#x27;M&#x27;) echo &quot;selected&quot;; ?&gt;&gt;Male&lt;/option&gt;
+        &lt;option value=&quot;F&quot; &lt;?php if ($row[&#x27;Gender&#x27;] == &#x27;F&#x27;) echo &quot;selected&quot;; ?&gt;&gt;Female&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Update&quot;&gt;
+&lt;/form&gt;
+
+&lt;?php
+} else {
+    echo &quot;&lt;h3&gt;Employee record not found.&lt;/h3&gt;&quot;;
+}
+
+mysqli_close($conn);
+
+?&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">save.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_POST[&#x27;empid&#x27;];
+$ename = $_POST[&#x27;ename&#x27;];
+$deptcode = $_POST[&#x27;deptcode&#x27;];
+$joiningdate = $_POST[&#x27;joiningdate&#x27;];
+$gender = $_POST[&#x27;gender&#x27;];
+
+$sql = &quot;UPDATE employee SET
+        Ename=&#x27;$ename&#x27;,
+        Deptcode=&#x27;$deptcode&#x27;,
+        JoiningDate=&#x27;$joiningdate&#x27;,
+        Gender=&#x27;$gender&#x27;
+        WHERE Empid=&#x27;$empid&#x27;&quot;;
+
+if (mysqli_query($conn, $sql)) {
+    echo &quot;&lt;h3&gt;Employee record updated successfully.&lt;/h3&gt;&quot;;
+} else {
+    echo &quot;Error: &quot; . mysqli_error($conn);
+}
+
+mysqli_close($conn);
+
+?&gt;</code></pre>
+            </div>
+        </article>
+
+        <article class="card" data-category="php" data-search="program 9(k) — fetch employee and delete enter employee id, display the employee record, provide a delete button, and delete the record when clicked. delete.html &lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;delete employee&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;delete employee&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;delete.php&quot;&gt;
+    employee id:
+    &lt;input type=&quot;text&quot; name=&quot;empid&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;search&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt; delete.php &lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_post[&#x27;empid&#x27;];
+$sql = &quot;select * from employee where empid=&#x27;$empid&#x27;&quot;;
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) &gt; 0) {
+    $row = mysqli_fetch_assoc($result);
+
+    echo &quot;&lt;h2&gt;employee details&lt;/h2&gt;&quot;;
+    echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;th&gt;employee id&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;name&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;department&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;joining date&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;gender&lt;/th&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;empid&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;ename&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;deptcode&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;joiningdate&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;gender&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+    echo &quot;&lt;/table&gt;&quot;;
+    echo &quot;&lt;br&gt;&quot;;
+
+    echo &quot;&lt;form method=&#x27;post&#x27; action=&#x27;confirm_delete.php&#x27;&gt;&quot;;
+    echo &quot;&lt;input type=&#x27;hidden&#x27; name=&#x27;empid&#x27; value=&#x27;&quot; . $row[&#x27;empid&#x27;] . &quot;&#x27;&gt;&quot;;
+    echo &quot;&lt;input type=&#x27;submit&#x27; value=&#x27;delete employee&#x27;&gt;&quot;;
+    echo &quot;&lt;/form&gt;&quot;;
+} else {
+    echo &quot;&lt;h3&gt;employee record not found.&lt;/h3&gt;&quot;;
+}
+
+mysqli_close($conn);
+
+?&gt; confirm_delete.php &lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_post[&#x27;empid&#x27;];
+$sql = &quot;delete from employee where empid=&#x27;$empid&#x27;&quot;;
+
+if (mysqli_query($conn, $sql)) {
+    echo &quot;&lt;h2&gt;employee record deleted successfully.&lt;/h2&gt;&quot;;
+} else {
+    echo &quot;error: &quot; . mysqli_error($conn);
+}
+
+mysqli_close($conn);
+
+?&gt;">
+            <div class="card-header">
+                <div>
+                    <span class="badge badge-php">PHP-II · XAMPP</span>
+                    <h3>Program 9(K) — Fetch Employee and Delete</h3>
+                    <p class="desc">Enter Employee ID, display the employee record, provide a Delete button, and delete the record when clicked.</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">delete.html</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Delete Employee&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Delete Employee&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;delete.php&quot;&gt;
+    Employee ID:
+    &lt;input type=&quot;text&quot; name=&quot;empid&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Search&quot;&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">delete.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_POST[&#x27;empid&#x27;];
+$sql = &quot;SELECT * FROM employee WHERE Empid=&#x27;$empid&#x27;&quot;;
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) &gt; 0) {
+    $row = mysqli_fetch_assoc($result);
+
+    echo &quot;&lt;h2&gt;Employee Details&lt;/h2&gt;&quot;;
+    echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;10&#x27;&gt;&quot;;
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;th&gt;Employee ID&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;Name&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;Department&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;Joining Date&lt;/th&gt;&quot;;
+    echo &quot;&lt;th&gt;Gender&lt;/th&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+
+    echo &quot;&lt;tr&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Empid&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Ename&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Deptcode&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;JoiningDate&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;td&gt;&quot; . $row[&#x27;Gender&#x27;] . &quot;&lt;/td&gt;&quot;;
+    echo &quot;&lt;/tr&gt;&quot;;
+    echo &quot;&lt;/table&gt;&quot;;
+    echo &quot;&lt;br&gt;&quot;;
+
+    echo &quot;&lt;form method=&#x27;post&#x27; action=&#x27;confirm_delete.php&#x27;&gt;&quot;;
+    echo &quot;&lt;input type=&#x27;hidden&#x27; name=&#x27;empid&#x27; value=&#x27;&quot; . $row[&#x27;Empid&#x27;] . &quot;&#x27;&gt;&quot;;
+    echo &quot;&lt;input type=&#x27;submit&#x27; value=&#x27;Delete Employee&#x27;&gt;&quot;;
+    echo &quot;&lt;/form&gt;&quot;;
+} else {
+    echo &quot;&lt;h3&gt;Employee record not found.&lt;/h3&gt;&quot;;
+}
+
+mysqli_close($conn);
+
+?&gt;</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-top">
+                    <span class="filename">confirm_delete.php</span>
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+
+include &quot;db.php&quot;;
+
+$empid = $_POST[&#x27;empid&#x27;];
+$sql = &quot;DELETE FROM employee WHERE Empid=&#x27;$empid&#x27;&quot;;
+
+if (mysqli_query($conn, $sql)) {
+    echo &quot;&lt;h2&gt;Employee record deleted successfully.&lt;/h2&gt;&quot;;
+} else {
+    echo &quot;Error: &quot; . mysqli_error($conn);
+}
+
+mysqli_close($conn);
+
+?&gt;</code></pre>
+            </div>
+        </article>
+    </section>
+
+    <div id="emptyState" class="empty-state">No matching programs found.</div>
+</main>
+
+<script>
+    let currentCategory = 'all';
+
+    function filterCategory(category, btn) {
+        currentCategory = category;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilters();
+    }
+
+    function applyFilters() {
+        const query = document.getElementById('searchInput').value.trim().toLowerCase();
+        const cards = document.querySelectorAll('.card');
+        let genaiVisible = 0;
+        let phpVisible = 0;
+
+        cards.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            const text = card.getAttribute('data-search');
+            const matchesCat = currentCategory === 'all' || cat === currentCategory;
+            const matchesQuery = !query || text.includes(query);
+
+            if (matchesCat && matchesQuery) {
+                card.classList.remove('hidden');
+                if (cat === 'genai') genaiVisible++;
+                if (cat === 'php') phpVisible++;
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+
+        document.getElementById('genai-section').classList.toggle('hidden', genaiVisible === 0);
+        document.getElementById('php-section').classList.toggle('hidden', phpVisible === 0);
+        document.getElementById('emptyState').style.display = (genaiVisible + phpVisible === 0) ? 'block' : 'none';
+    }
+
+    function copyCode(button) {
+        const code = button.closest('.code-block').querySelector('code').innerText;
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(code).then(() => showCopied(button));
+        } else {
+            const ta = document.createElement('textarea');
+            ta.value = code;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showCopied(button);
+        }
+    }
+
+    function showCopied(button) {
+        const original = button.textContent;
+        button.textContent = 'Copied!';
+        button.classList.add('copied');
+        setTimeout(() => {
+            button.textContent = original;
+            button.classList.remove('copied');
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
